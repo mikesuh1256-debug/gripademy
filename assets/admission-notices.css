@@ -1,0 +1,61 @@
+.program-with-notice { min-width: 0; }
+.program-with-notice .program-card { display: block; }
+.admission-highlight {
+  display: block;
+  margin-top: 12px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: #eaf1fa;
+  color: #1e2a6d;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+[data-admission-highlight="english"] .admission-highlight { background: #e9f3eb; color: #00391e; }
+.admission-highlight:hover, .admission-apply:hover { text-decoration: underline; }
+.admission-page {
+  margin: 0;
+  color: #161e30;
+  background: #f5f5f3;
+  font: 16px/1.65 'Noto Sans KR', system-ui, sans-serif;
+}
+.admission-page-header { background: #fff; border-bottom: 1px solid #e2e5eb; }
+.admission-page-header nav, .admission-main { max-width: 820px; margin: auto; padding: 16px 20px; }
+.admission-page-header nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.admission-page-header img { display: block; width: 132px; height: auto; }
+.admission-page-header a { color: #1e2a6d; font-weight: 700; white-space: nowrap; }
+.admission-main { padding-top: 36px; padding-bottom: 64px; }
+.admission-main h1 { margin: 0; font-size: clamp(28px, 5vw, 42px); }
+.admission-main h2 { margin: 0 0 12px; font-size: 20px; }
+.admission-notice-group { margin-top: 28px; }
+.admission-notice {
+  margin-bottom: 12px;
+  padding: 16px 20px;
+  border: 1px solid #e2e5eb;
+  border-radius: 14px;
+  background: #fff;
+}
+.admission-notice h3 { margin: 8px 0; font-size: 19px; }
+.admission-notice p { margin: 8px 0; font-size: 14px; color: #454e5f; overflow-wrap: anywhere; }
+.admission-notice-detail { white-space: pre-line; }
+.admission-notice-meta { display: flex; gap: 8px; align-items: center; justify-content: space-between; font-size: 13px; }
+.admission-status { border-radius: 99px; background: #edf0f4; color: #4b5362; padding: 2px 10px; white-space: nowrap; }
+.admission-status--open { background: #e9f3eb; color: #00391e; }
+.admission-apply {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: #1e2a6d;
+  color: white;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .nav-menu:has(.nav-notices) { gap: 14px; }
+}

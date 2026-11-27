@@ -1,0 +1,48 @@
+const gripHub = 'https://staff.megrip.com';
+
+// Only forms selected for public homepage promotion belong in this list.
+// Order determines which open form is highlighted for each subject.
+const publishedForms = [
+  { id: 'khpaFqjS5ln4vFnp3TrX', subject: 'math', kind: '특강', title: '예비초6 수학 무료특강', lastDay: '2026-12-12' },
+  { id: 'hZJzRns7Mnx9c91zUSLu', subject: 'math', kind: '특강', title: '2027 겨울방학 수학특강' },
+  { id: 'CHV6u0m3S5GLYwn6TU2p', subject: 'english', kind: '특강', title: '겨울방학 영어특강' },
+  { id: 'VxdHorIvti1Qd895PO3w', subject: 'all', kind: '특강', title: '겨울방학 모닝스터디' },
+  { id: '7o3HEr84HprFnalgxF2O', subject: 'all', kind: '설명회', title: '11월 14일 예비중1 학부모 설명회' },
+];
+
+async function readNotice(entry, today) {
+  const response = await fetch(`${gripHub}/api/application-forms/${entry.id}`, {
+    signal: AbortSignal.timeout(4000),
+  });
+  if (!response.ok) throw new Error(`Form request returned ${response.status}`);
+  const { form } = await response.json();
+  if (form?.id !== entry.id || typeof form.closedReason !== 'string') {
+    throw new Error('Unexpected application form response');
+  }
+  const closed = form.active === false || (entry.lastDay && today > entry.lastDay);
+  const upcoming = !closed && form.startDate && today < form.startDate;
+  const status = upcoming ? 'upcoming' : closed || form.closedReason ? 'closed' : 'open';
+  return {
+    id: entry.id,
+    subject: entry.subject,
+    kind: entry.kind,
+    title: entry.title,
+    detail: form.subtitle,
+    endDate: form.endDate,
+    status,
+    ...(status === 'open' ? { applyUrl: `${gripHub}/apply/${entry.id}` } : {}),
+  };
+}
+
+module.exports = async (req, res) => {
+  if (req.method !== 'GET') {
+    res.setHeader('Allow', 'GET');
+    return res.status(405).json({ error: 'method_not_allowed' });
+  }
+  const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Seoul' }).format(new Date());
+  const results = await Promise.allSettled(publishedForms.map(entry => readNotice(entry, today)));
+  const notices = results.filter(result => result.status === 'fulfilled').map(result => result.value);
+  const partial = notices.length !== publishedForms.length;
+  res.setHeader('Cache-Control', partial ? 'no-store' : 'public, max-age=0, s-maxage=30');
+  return res.status(notices.length || !partial ? 200 : 503).json({ notices, partial });
+};

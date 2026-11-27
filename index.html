@@ -22,6 +22,8 @@
   gtag('js', new Date());
   gtag('config', 'G-V08TZZS1C8');
 </script>
+<link rel="stylesheet" href="/assets/admission-notices.css">
+<script src="/assets/admission-notices.js" defer></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
 html{scroll-behavior:smooth;}
@@ -285,7 +287,8 @@ footer{background:#111;padding:0;}
   nav{padding:10px 16px;height:auto;min-height:56px;justify-content:space-between;}
   .nav-logos{gap:8px;}
   .nav-logo-img{height:26px;}
-  .nav-menu a:not(.nav-cta){display:none;}
+  .nav-menu a:not(.nav-cta):not(.nav-notices){display:none;}
+  .nav-menu .nav-notices{white-space:nowrap;}
   .nav-menu a[href*="talk.naver.com"]{display:none !important;}
   .nav-cta{padding:8px 12px;font-size:13px;}
   .nav-menu{gap:8px;}
@@ -364,6 +367,7 @@ footer{background:#111;padding:0;}
   </div>
   <div class="nav-menu" style="margin-left:auto;">
     <a href="presentation.html">상담 설명회</a>
+    <a href="/notices.html" class="nav-notices">공지사항</a>
     <a href="#programs">프로그램</a>
     <a href="#director">원장소개</a>
     <a href="#contact">상담문의</a>
@@ -462,6 +466,7 @@ footer{background:#111;padding:0;}
     <h2 class="section-title">수학과 영어, 두 분야의 전문 시스템</h2>
   </div>
   <div class="programs-grid">
+    <div class="program-with-notice">
     <a href="math.html" class="program-card fade-up">
       <div class="card-header card-header-math">
         <p class="card-tag">수학 프로그램</p>
@@ -479,6 +484,9 @@ footer{background:#111;padding:0;}
         <span class="card-btn card-btn-math">자세히 보기 →</span>
       </div>
     </a>
+    <div data-admission-highlight="math" hidden></div>
+    </div>
+    <div class="program-with-notice">
     <a href="english.html" class="program-card fade-up">
       <div class="card-header card-header-eng">
         <p class="card-tag">영어 프로그램</p>
@@ -496,6 +504,8 @@ footer{background:#111;padding:0;}
         <span class="card-btn card-btn-eng">자세히 보기 →</span>
       </div>
     </a>
+    <div data-admission-highlight="english" hidden></div>
+    </div>
   </div>
 </section>
 
