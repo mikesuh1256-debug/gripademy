@@ -165,13 +165,14 @@
       }
       if (list) {
         const groups = [
-          ['접수 중 · 접수 예정', notices.filter(notice => notice.status !== 'closed')],
+          ['', notices.filter(notice => notice.status !== 'closed')],
           ['지난 소식', notices.filter(notice => notice.status === 'closed')],
         ];
         for (const [title, entries] of groups) {
           if (!entries.length) continue;
           const section = element('section', '', 'admission-notice-group');
-          section.append(element('h2', title), ...entries.map(renderNotice));
+          if (title) section.append(element('h2', title));
+          section.append(...entries.map(renderNotice));
           list.append(section);
         }
         if(location.hash.startsWith('#notice-'))document.getElementById(location.hash.slice(1))?.scrollIntoView();
