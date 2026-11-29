@@ -5,8 +5,8 @@ async function readFeed(path) {
   try {
     const response = await fetch(gripHub + path, { signal: AbortSignal.timeout(4500) });
     if (!response.ok) return null;
-    const { notices } = await response.json();
-    return Array.isArray(notices) ? notices : null;
+    const feed = await response.json();
+    return Array.isArray(feed?.notices) ? feed : null;
   } catch {
     return null;
   }
@@ -93,11 +93,11 @@ module.exports = async (req, res) => {
     return res.status(405).json({ error: 'method_not_allowed' });
   }
   const [posts, forms] = await Promise.all([
-    readFeed('/api/homepage-notices'),
+    readFeed('/api/homepage-notices?homepage=1'),
     readFeed('/api/homepage-application-forms'),
   ]);
   const partial = posts === null || forms === null;
-  const notices = await combineNotices(posts || [], forms || []);
+  const notices = await combineNotices(posts?.notices || [], forms?.notices || []);
   res.setHeader('Cache-Control', partial ? 'no-store' : 'public, max-age=0, s-maxage=30');
-  return res.status(notices.length || !partial ? 200 : 503).json({ notices, partial });
+  return res.status(notices.length || !partial ? 200 : 503).json({ notices, partial, homepage: posts?.homepage });
 };

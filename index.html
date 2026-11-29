@@ -23,101 +23,12 @@
   gtag('config', 'G-V08TZZS1C8');
 </script>
 <link rel="stylesheet" href="/assets/admission-notices.css?v=shared-notice-5">
-<script src="/assets/admission-notices.js?v=shared-notice-5" defer></script>
+<script src="/assets/admission-notices.js?v=homepage-layouts-1" defer></script>
+<link rel="stylesheet" href="/assets/homepage.css?v=1">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
 html{scroll-behavior:smooth;}
-body{font-family:'Noto Sans KR',sans-serif;background:#f5f5f3;color:#1a1a1a;overflow-x:hidden;}
-
-/* NAV */
-nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,255,255,0.97);border-bottom:1px solid #e8e8e8;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 40px;}
-.nav-logos{display:flex;align-items:center;gap:24px;}
-.nav-logo-math{font-family:'Montserrat',sans-serif;font-weight:800;font-size:15px;color:#1e2a6d;letter-spacing:-0.5px;cursor:pointer;text-decoration:none;}
-.nav-logo-math span{color:#19b1c6;}
-.nav-logo-eng{font-family:'Montserrat',sans-serif;font-weight:800;font-size:15px;color:#00391e;letter-spacing:-0.5px;cursor:pointer;text-decoration:none;}
-.nav-logo-eng span{color:#ec6619;}
-.nav-divider{width:1px;height:20px;background:#ddd;}
-.nav-logo-img{height:32px;width:auto;object-fit:contain;display:block;}
-.nav-menu{display:flex;align-items:center;gap:32px;}
-.nav-menu a{font-size:13px;font-weight:500;color:#555;text-decoration:none;letter-spacing:0.3px;transition:color 0.2s;}
-.nav-menu a:hover{color:#1e2a6d;}
-.nav-cta{background:#1e2a6d;color:#fff !important;font-size:13px;font-weight:500;padding:8px 20px;border-radius:6px;text-decoration:none;transition:background 0.2s;}
-.nav-cta:hover{background:#19b1c6 !important;}
-
-/* HERO */
-.hero{height:100vh;display:flex;padding-top:64px;}
-.hero-half{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:60px 40px;position:relative;cursor:pointer;overflow:hidden;transition:flex 0.5s cubic-bezier(0.4,0,0.2,1);text-decoration:none;}
-.hero-half:hover{flex:1.18;}
-.hero-math{background:#1e2a6d;}
-.hero-math::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 30% 70%, rgba(25,177,198,0.15) 0%, transparent 60%);}
-.hero-eng{background:#00391e;}
-.hero-eng::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 70% 30%, rgba(236,102,25,0.15) 0%, transparent 60%);}
-.hero-divider{width:3px;background:linear-gradient(to bottom,#19b1c6,#ec6619);z-index:2;flex-shrink:0;}
-.hero-content{position:relative;z-index:1;text-align:center;}
-.hero-logo-wrap{display:flex;align-items:center;justify-content:center;width:210px;height:64px;padding:8px 18px;margin:0 auto 18px;background:rgba(255,255,255,0.96);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,0.14);}
-.hero-logo-wrap img{width:100%;height:100%;object-fit:contain;}
-.hero-symbol{font-family:'Montserrat',sans-serif;font-size:52px;font-weight:800;opacity:0.08;color:#fff;position:absolute;top:-50px;left:50%;transform:translateX(-50%);white-space:nowrap;pointer-events:none;}
-.hero-badge{display:inline-block;font-size:11px;font-weight:500;letter-spacing:2px;padding:4px 14px;border-radius:20px;margin-bottom:20px;text-transform:uppercase;}
-.hero-math .hero-badge{background:rgba(25,177,198,0.15);color:#19b1c6;border:1px solid rgba(25,177,198,0.3);}
-.hero-eng .hero-badge{background:rgba(236,102,25,0.15);color:#ec6619;border:1px solid rgba(236,102,25,0.3);}
-.hero-name{font-size:44px;font-weight:900;color:#fff;line-height:1.1;margin-bottom:12px;letter-spacing:-1px;}
-.hero-name span{display:block;}
-.hero-math .hero-name span:last-child{color:#19b1c6;}
-.hero-eng .hero-name span:last-child{color:#ec6619;}
-.hero-slogan{font-size:15px;color:rgba(255,255,255,0.55);font-weight:300;letter-spacing:3px;margin-bottom:36px;}
-.hero-btn{display:inline-flex;align-items:center;gap:8px;padding:13px 30px;border-radius:6px;font-size:14px;font-weight:600;transition:all 0.2s;border:none;cursor:pointer;font-family:'Noto Sans KR',sans-serif;}
-.hero-math .hero-btn{background:#19b1c6;color:#fff;}
-.hero-math:hover .hero-btn{background:#fff;color:#1e2a6d;}
-.hero-eng .hero-btn{background:#ec6619;color:#fff;}
-.hero-eng:hover .hero-btn{background:#fff;color:#00391e;}
-.hero-stats{margin-top:40px;display:flex;gap:28px;justify-content:center;}
-.hero-stat{text-align:center;}
-.hero-stat-num{font-family:'Montserrat',sans-serif;font-size:24px;font-weight:700;color:#fff;}
-.hero-stat-label{font-size:11px;color:rgba(255,255,255,0.45);margin-top:3px;letter-spacing:0.5px;}
-.hero-arrow{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);color:rgba(255,255,255,0.35);font-size:12px;letter-spacing:2px;text-transform:uppercase;}
-
-/* BANNER */
-.banner{background:#fff;padding:64px 40px;border-top:1px solid #eee;}
-.banner-inner{max-width:960px;margin:0 auto;}
-.banner-title{text-align:center;font-size:22px;font-weight:800;letter-spacing:1px;color:#1a1a1a;margin-bottom:44px;}
-.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#f0f0f0;border:1px solid #f0f0f0;border-radius:14px;overflow:hidden;}
-.stat-item{background:#fff;padding:36px 20px;text-align:center;}
-.stat-num{font-family:'Montserrat',sans-serif;font-size:38px;font-weight:800;margin-bottom:8px;line-height:1;}
-.stat-num.c-navy{color:#1e2a6d;}
-.stat-num.c-cyan{color:#19b1c6;}
-.stat-num.c-green{color:#00391e;}
-.stat-num.c-orange{color:#ec6619;}
-.stat-label{font-size:13px;color:#999;font-weight:400;line-height:1.6;}
-
-/* PROGRAMS */
-.programs{padding:80px 40px;max-width:960px;margin:0 auto;}
-.section-header{text-align:center;margin-bottom:56px;}
-.section-tag{font-size:11px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#bbb;margin-bottom:14px;}
-.section-title{font-size:30px;font-weight:700;color:#1a1a1a;line-height:1.3;}
-.programs-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
-.program-card{border-radius:16px;overflow:hidden;border:1px solid #e8e8e8;background:#fff;transition:transform 0.3s,box-shadow 0.3s;text-decoration:none;display:block;color:inherit;}
-.program-card:hover{transform:translateY(-6px);box-shadow:0 20px 48px rgba(0,0,0,0.12);}
-.card-header{padding:36px 32px 28px;position:relative;}
-.card-header-math{background:#1e2a6d;}
-.card-header-eng{background:#00391e;}
-.card-tag{font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;margin-bottom:14px;opacity:0.6;color:#fff;}
-.card-title{font-size:26px;font-weight:800;color:#fff;line-height:1.2;margin-bottom:6px;}
-.card-title span{display:block;}
-.card-header-math .card-title span:last-child{color:#19b1c6;}
-.card-header-eng .card-title span:last-child{color:#ec6619;}
-.card-subtitle{font-size:13px;color:rgba(255,255,255,0.55);margin-top:10px;}
-.card-body{padding:28px 32px 32px;}
-.card-features{list-style:none;margin-bottom:28px;}
-.card-features li{font-size:14px;color:#555;padding:9px 0;border-bottom:1px solid #f5f5f5;display:flex;align-items:center;gap:12px;}
-.card-features li:last-child{border-bottom:none;}
-.feat-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;}
-.feat-dot-math{background:#19b1c6;}
-.feat-dot-eng{background:#ec6619;}
-.card-btn{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;padding:11px 22px;border-radius:7px;transition:all 0.2s;}
-.card-btn-math{background:#1e2a6d;color:#fff;}
-.program-card:hover .card-btn-math{background:#19b1c6;}
-.card-btn-eng{background:#00391e;color:#fff;}
-.program-card:hover .card-btn-eng{background:#ec6619;}
+body{font-family:'Noto Sans KR',sans-serif;background:#f7f8fa;color:#1a1a1a;overflow-x:hidden;}
 
 /* DIRECTOR */
 .director{background:#1e2a6d;padding:80px 40px;}
@@ -149,54 +60,6 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,255,255,
 .facility-desc{font-size:14px;color:#444;line-height:1.5;font-weight:600;}
 @media(max-width:768px){.facilities-grid{grid-template-columns:1fr;}}
 
-/* CONTACT */
-.contact{padding:0;background:transparent;}
-.contact-hero{padding:140px 40px;text-align:center;background:linear-gradient(135deg,#0d1b5e 0%,#1e2a6d 50%,#1a4a60 100%);position:relative;overflow:hidden;}
-.contact-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 70% 30%,rgba(25,177,198,0.18) 0%,transparent 60%),radial-gradient(ellipse at 20% 80%,rgba(25,177,198,0.1) 0%,transparent 50%);pointer-events:none;}
-.contact-hero-inner{position:relative;z-index:1;}
-.contact-hero-tag{font-family:'Montserrat',sans-serif;font-size:13px;letter-spacing:5px;text-transform:uppercase;color:rgba(255,255,255,0.45);margin-bottom:28px;font-weight:600;}
-.contact-hero-title{font-size:60px;font-weight:900;color:#fff;line-height:1.15;margin-bottom:20px;letter-spacing:-2px;}
-.contact-hero-desc{font-size:18px;color:rgba(255,255,255,0.55);margin-bottom:64px;font-weight:300;line-height:1.8;}
-.contact-phone-wrap{margin-bottom:48px;}
-.contact-phone-label{font-size:14px;color:rgba(255,255,255,0.4);display:block;margin-bottom:10px;letter-spacing:2px;text-transform:uppercase;}
-.contact-phone-num{font-family:'Montserrat',sans-serif;font-size:52px;font-weight:800;color:#fff;text-decoration:none;letter-spacing:-1px;transition:color 0.2s;}
-.contact-phone-num:hover{color:#19b1c6;}
-.contact-hero-btn{display:inline-flex;align-items:center;gap:8px;background:#19b1c6;color:#fff;padding:20px 56px;border-radius:12px;font-size:18px;font-weight:700;text-decoration:none;transition:all 0.2s;box-shadow:0 8px 32px rgba(25,177,198,0.35);}
-.contact-hero-btn:hover{background:#fff;color:#1e2a6d;box-shadow:0 8px 32px rgba(255,255,255,0.2);}
-
-/* FOOTER */
-footer{background:#111;padding:0;}
-.footer-inner{max-width:960px;margin:0 auto;text-align:center;}
-.footer-quicklinks{display:flex;justify-content:center;gap:0;border-bottom:1px solid rgba(255,255,255,0.06);}
-.fql-item{flex:1;max-width:240px;display:flex;flex-direction:column;align-items:center;gap:10px;padding:36px 20px;text-decoration:none;color:#fff;transition:background 0.2s;border-right:1px solid rgba(255,255,255,0.06);}
-.fql-item:last-child{border-right:none;}
-.fql-item:hover{background:rgba(255,255,255,0.04);}
-.fql-icon{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;}
-.fql-item:nth-child(1) .fql-icon{background:#1e2a6d;}
-.fql-item:nth-child(2) .fql-icon{background:#00391e;}
-.fql-label{font-size:12px;color:rgba(255,255,255,0.55);line-height:1.5;text-align:center;font-weight:500;}
-.footer-logo-row{display:flex;justify-content:center;align-items:center;gap:28px;padding:28px 40px 16px;}
-.footer-logo-row img{height:28px;width:auto;object-fit:contain;opacity:0.7;}
-.footer-bottom{padding:24px 40px 34px;text-align:left;border-top:1px solid rgba(255,255,255,0.06);}
-.footer-brand{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:900;color:#fff;margin-bottom:18px;}
-.footer-brand img{width:52px;height:52px;object-fit:contain;background:#fff;border-radius:12px;padding:5px;box-shadow:0 0 0 1px rgba(255,255,255,.18);}
-.footer-details{display:flex;flex-wrap:wrap;gap:8px 0;margin-bottom:20px;color:#d8dce3;font-size:15px;font-weight:500;line-height:1.8;font-style:normal;}
-.footer-details span,.footer-details a{color:inherit;text-decoration:none;}
-.footer-details span:not(:last-child)::after,.footer-details a:not(:last-child)::after{content:'|';margin:0 12px;color:#69707d;}
-.footer-social{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px;}
-.footer-social a{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:10px 15px;border:1px solid #353b46;border-radius:10px;background:#20242c;font-size:14px;font-weight:700;color:#f5f7fb;text-decoration:none;transition:transform .2s,border-color .2s,background .2s;}
-.footer-social a:hover{color:#fff;background:#292f39;border-color:#596273;transform:translateY(-2px);}
-.footer-social svg{width:23px;height:23px;flex:0 0 23px;}
-.footer-copy{font-size:13px;color:#adb3bd;line-height:1.7;}
-@media(max-width:600px){
-  .footer-bottom{padding:28px 20px 34px;}
-  .footer-brand{font-size:18px;line-height:1.45;}
-  .footer-brand img{width:46px;height:46px;}
-  .footer-details{display:grid;gap:8px;font-size:15px;}
-  .footer-details span:not(:last-child)::after,.footer-details a:not(:last-child)::after{display:none;}
-  .footer-social a{flex:1 1 calc(50% - 5px);justify-content:center;padding:10px 8px;}
-}
-
 /* ANIMATIONS */
 .fade-up{opacity:0;transform:translateY(28px);transition:opacity 0.65s ease,transform 0.65s ease;}
 .fade-up.visible{opacity:1;transform:translateY(0);}
@@ -224,102 +87,8 @@ footer{background:#111;padding:0;}
 .reviews-stars-big{color:#ffb800;font-size:20px;letter-spacing:2px;}
 .reviews-count{font-size:13px;color:#999;margin-top:4px;}
 
-/* FLOATING BTN */
-.floating-consult{position:fixed;right:20px;bottom:120px;z-index:999;display:flex;flex-direction:column;align-items:center;gap:8px;}
-.floating-naver{width:52px;height:52px;background:#03C75A;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(3,199,90,0.4);text-decoration:none;transition:transform 0.2s;animation:pulse-green 2.5s infinite;}
-.floating-naver:hover{transform:scale(1.1);}
-.floating-naver svg{display:block;}
-.floating-label{font-size:10px;font-weight:600;color:#555;background:#fff;border:1px solid #e0e0e0;border-radius:10px;padding:2px 8px;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,0.08);}
-@keyframes pulse-green{0%,100%{box-shadow:0 4px 16px rgba(3,199,90,0.4);}50%{box-shadow:0 4px 24px rgba(3,199,90,0.7);}}
-
-/* CHATBOT */
-.chatbot-wrap{position:fixed;right:20px;bottom:20px;z-index:1000;}
-.chatbot-btn{width:56px;height:56px;background:linear-gradient(135deg,#1e2a6d,#19b1c6);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 20px rgba(30,42,109,0.35);border:none;font-size:24px;color:#fff;transition:transform 0.2s;}
-.chatbot-btn:hover{transform:scale(1.08);}
-.chatbot-badge{position:absolute;top:-2px;right:-2px;width:18px;height:18px;background:#ff4757;border-radius:50%;border:2px solid #fff;display:flex;align-items:center;justify-content:center;font-size:10px;color:#fff;font-weight:700;}
-.chatbot-window{position:absolute;bottom:70px;right:0;width:320px;background:#fff;border-radius:18px;box-shadow:0 8px 40px rgba(0,0,0,0.18);overflow:hidden;display:none;flex-direction:column;max-height:480px;}
-.chatbot-window.open{display:flex;}
-.chatbot-header{background:linear-gradient(135deg,#1e2a6d,#19b1c6);padding:16px 18px;display:flex;align-items:center;gap:10px;}
-.chatbot-avatar{width:36px;height:36px;background:rgba(255,255,255,0.2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;}
-.chatbot-header-info{flex:1;}
-.chatbot-header-name{font-size:14px;font-weight:700;color:#fff;}
-.chatbot-header-status{font-size:11px;color:rgba(255,255,255,0.7);}
-.chatbot-close{background:none;border:none;color:rgba(255,255,255,0.8);font-size:18px;cursor:pointer;line-height:1;padding:0;}
-.chatbot-body{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;}
-.chat-msg{max-width:85%;font-size:13px;line-height:1.6;}
-.chat-msg.bot{align-self:flex-start;}
-.chat-msg.user{align-self:flex-end;}
-.chat-bubble{padding:10px 14px;border-radius:14px;word-break:keep-all;}
-.chat-msg.bot .chat-bubble{background:#f1f3f8;color:#333;border-bottom-left-radius:4px;}
-.chat-msg.user .chat-bubble{background:#1e2a6d;color:#fff;border-bottom-right-radius:4px;}
-.chat-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;}
-.chat-chip{background:#fff;border:1px solid #d0d7e8;border-radius:20px;padding:6px 12px;font-size:12px;color:#1e2a6d;cursor:pointer;transition:all 0.15s;font-weight:500;}
-.chat-chip:hover{background:#1e2a6d;color:#fff;border-color:#1e2a6d;}
-.chatbot-footer{padding:10px 14px;border-top:1px solid #f0f0f0;display:flex;gap:8px;}
-.chatbot-input{flex:1;border:1px solid #e0e0e0;border-radius:20px;padding:8px 14px;font-size:13px;outline:none;font-family:'Noto Sans KR',sans-serif;}
-.chatbot-input:focus{border-color:#19b1c6;}
-.chatbot-send{width:34px;height:34px;background:#1e2a6d;border:none;border-radius:50%;color:#fff;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background 0.2s;flex-shrink:0;}
-.chatbot-send:hover{background:#19b1c6;}
-
-/* EXIT POPUP */
-.exit-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:2000;display:none;align-items:center;justify-content:center;padding:20px;}
-.exit-overlay.show{display:flex;}
-.exit-modal{background:#fff;border-radius:20px;max-width:400px;width:100%;overflow:hidden;animation:popIn 0.3s cubic-bezier(0.34,1.56,0.64,1);}
-@keyframes popIn{from{opacity:0;transform:scale(0.85);}to{opacity:1;transform:scale(1);}}
-.exit-modal-top{background:linear-gradient(135deg,#1e2a6d,#19b1c6);padding:32px 28px 28px;text-align:center;}
-.exit-emoji{font-size:40px;margin-bottom:12px;}
-.exit-title{font-size:22px;font-weight:800;color:#fff;margin-bottom:8px;line-height:1.3;}
-.exit-sub{font-size:14px;color:rgba(255,255,255,0.75);line-height:1.6;}
-.exit-modal-body{padding:24px 28px;}
-.exit-benefits{list-style:none;margin-bottom:24px;}
-.exit-benefits li{font-size:14px;color:#444;padding:7px 0;display:flex;align-items:center;gap:10px;border-bottom:1px solid #f5f5f5;}
-.exit-benefits li:last-child{border-bottom:none;}
-.exit-check{color:#19b1c6;font-weight:700;}
-.exit-btns{display:flex;flex-direction:column;gap:10px;}
-.exit-btn-main{display:block;text-align:center;padding:14px;border-radius:10px;font-size:15px;font-weight:700;text-decoration:none;background:#1e2a6d;color:#fff;transition:background 0.2s;}
-.exit-btn-main:hover{background:#19b1c6;}
-.exit-btn-naver{display:block;text-align:center;padding:14px;border-radius:10px;font-size:15px;font-weight:700;text-decoration:none;background:#03C75A;color:#fff;}
-.exit-btn-close{background:none;border:none;font-size:13px;color:#bbb;cursor:pointer;text-align:center;width:100%;padding:8px 0;margin-top:4px;}
-.exit-btn-close:hover{color:#888;}
-
 /* MOBILE */
 @media(max-width:768px){
-  nav{padding:10px 16px;height:auto;min-height:56px;justify-content:space-between;}
-  .nav-logos{gap:8px;}
-  .nav-logo-img{height:26px;}
-  .nav-menu a:not(.nav-cta):not(.nav-notices){display:none;}
-  .nav-menu .nav-notices{white-space:nowrap;}
-  .nav-menu a[href*="talk.naver.com"]{display:none !important;}
-  .nav-cta{padding:8px 12px;font-size:13px;}
-  .nav-menu{gap:8px;}
-  .hero-half:first-child{padding-top:180px;}
-
-  .hero{flex-direction:column;height:auto;min-height:100vh;}
-  .hero-half{flex:none;width:100%;padding:60px 24px 48px;}
-  .hero-half:hover{flex:none;}
-  .hero-divider{width:100%;height:3px;}
-  .hero-name{font-size:42px;}
-  .hero-slogan{font-size:17px;letter-spacing:2px;}
-  .hero-btn{font-size:16px;padding:15px 32px;}
-  .hero-stats{gap:20px;}
-  .hero-stat-num{font-size:26px;}
-  .hero-stat-label{font-size:13px;}
-
-  .banner{padding:48px 20px;}
-  .banner-title{font-size:14px;}
-  .stats-grid{grid-template-columns:repeat(2,1fr);}
-  .stat-num{font-size:36px;}
-  .stat-label{font-size:15px;}
-
-  .programs{padding:56px 20px;}
-  .programs-grid{grid-template-columns:1fr;}
-  .section-title{font-size:26px;}
-  .section-tag{font-size:13px;}
-  .card-title{font-size:28px;}
-  .card-subtitle{font-size:15px;}
-  .card-features li{font-size:16px;}
-  .card-btn{font-size:15px;padding:13px 24px;}
-
   .director{padding:56px 20px;}
   .director-inner{grid-template-columns:1fr;gap:32px;}
   .director-name{font-size:34px;}
@@ -336,201 +105,53 @@ footer{background:#111;padding:0;}
   .facility-name{font-size:16px;}
   .facility-desc{font-size:14px;}
 
-  .contact-hero{padding:80px 24px;}
-  .contact-hero-title{font-size:36px;letter-spacing:-1px;}
-  .contact-hero-desc{font-size:16px;margin-bottom:40px;}
-  .contact-phone-num{font-size:36px;}
-  .contact-hero-btn{font-size:16px;padding:16px 36px;}
-
-  .footer-quicklinks{flex-direction:row;}
-  .fql-item{flex:1;max-width:none;padding:24px 12px;}
-  .footer-logo-row{padding:20px 20px 12px;}
-  .footer-bottom{padding:0 20px 24px;}
-  .footer-address{font-size:14px;}
-  .footer-copy{font-size:13px;}
-
   .reviews{padding:56px 20px;}
   .reviews-grid{grid-template-columns:1fr;}
   .reviews-score{font-size:42px;}
-  .chatbot-window{width:calc(100vw - 40px);right:0;}
-  .floating-consult{right:16px;bottom:100px;}
-  .exit-modal{max-width:100%;}
 }
-.welcome{padding:110px 20px 38px;text-align:center;background:white;color:#182657}
-.welcome p{font-size:15px;color:#46516d;font-weight:650;margin:0 0 14px}
-.welcome h1{font-size:clamp(34px,4vw,56px);line-height:1.16;letter-spacing:-.055em;margin:0 0 22px}
-.welcome a{display:inline-block;background:#1e2a6d;color:white;text-decoration:none;border-radius:10px;padding:13px 25px;font-weight:750}
-.main-news{max-width:920px;padding:0 24px 26px;margin:auto;color:#151929}
-.main-news header,.main-news a{display:flex;align-items:center;gap:12px}
-.main-news header{justify-content:space-between;padding-bottom:9px}
-.main-news h2{font-size:19px;margin:0}.main-news a{color:inherit;text-decoration:none}
-.main-news header a,.main-news small{white-space:nowrap;color:#586179;font-size:13px}
-.main-news .news-row{min-height:48px;border-top:1px solid #dae0e8;font-weight:700}
-.news-row span{border-radius:5px;padding:3px 7px;background:#edf0f5;font-size:12px;flex:none}
-.news-row .math{background:#dff3ff}.news-row .english{background:#ddf5e7}.news-row small{margin-left:auto}
-.hero{height:auto;min-height:0;padding-top:0}.hero-half{padding:46px 24px}.hero-arrow{display:none}
-@media(max-width:768px){.welcome{padding:92px 16px 29px}.welcome p{font-size:13px}.main-news{padding:0 18px 20px}.hero-half:first-child,.hero-half{padding:35px 20px}.main-news .news-row{gap:8px}}
 </style>
 </head>
 <body>
 
 <!-- NAV -->
-<nav>
-  <div class="nav-logos">
-    <a href="index.html" aria-label="그립학원"><img class="nav-logo-img" src="assets/images/logo/grip-academy-wordmark.png" alt="그립학원"></a>
-  </div>
-  <div class="nav-menu" style="margin-left:auto;">
-    <a href="presentation.html">상담 설명회</a>
-    <a href="/notices.html" class="nav-notices">공지사항</a>
-    <a href="#programs">프로그램</a>
-    <a href="#director">원장소개</a>
-    <a href="#contact">상담문의</a>
-    <a href="https://talk.naver.com/W5XRAC" target="_blank" class="nav-cta" style="background:#03C75A;font-size:15px;padding:10px 16px;display:flex;align-items:center;gap:5px;">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M16.273 12.845L7.376 0H0v24h7.727V11.155L16.624 24H24V0h-7.727z"/></svg>
-      네이버톡상담
-    </a>
-    <a href="/apply?source=homepage" target="_blank" class="nav-cta" style="font-size:15px;padding:10px 16px;">무료입학상담 →</a>
+<nav class="home-nav" aria-label="상단 메뉴">
+  <a href="/" aria-label="그립학원 홈"><img class="home-logo" src="/assets/images/logo/grip-academy-wordmark.png" alt="그립학원"></a>
+  <div class="home-actions">
+    <a href="/notices.html" data-home-nav-notices hidden>공지사항</a>
+    <a class="home-cta" href="/apply?source=homepage">무료입학신청</a>
   </div>
 </nav>
-<section class="welcome" aria-labelledby="welcome-title">
-  <p>그립학원에 오신 것을 환영합니다</p>
-  <h1 id="welcome-title">공부가 손에 잡히면,<br>성장이 보입니다.</h1>
-  <a href="/apply?source=homepage">무료 입학상담 →</a>
-</section>
-<section class="main-news" data-main-news hidden>
-  <header><h2>그립학원 주요 안내</h2><a href="/notices.html">전체보기 ›</a></header>
-</section>
-
-<!-- HERO -->
-<section class="hero">
-  <a href="math.html" class="hero-half hero-math">
-    <div class="hero-symbol">x ÷ √ π</div>
-    <div class="hero-content">
-      <div class="hero-logo-wrap"><img src="assets/images/logo/math-logo-wordmark.png" alt="매쓰그립수학 로고"></div>
-      <div class="hero-badge">Math Program</div>
-      <h1 class="hero-name">
-        <span>매쓰그립</span>
-        <span>수학학원</span>
-      </h1>
-      <p class="hero-slogan">손에 잡히는 수학</p>
-      <div class="hero-btn">프로그램 보기 →</div>
-      <div class="hero-stats">
-        <div class="hero-stat">
-          <div class="hero-stat-num">GRIP</div>
-          <div class="hero-stat-label">4단계 성장관리</div>
-        </div>
-        <div class="hero-stat">
-          <div class="hero-stat-num">TWC</div>
-          <div class="hero-stat-label">생각·쓰기·확인</div>
-        </div>
+<main id="top">
+<section class="home-intro" aria-labelledby="home-title">
+  <div class="home-shell">
+    <h1 class="home-title" id="home-title" data-home-title><span>공부가 손에 잡히면,</span> <span>아이의 성장이 보입니다.</span></h1>
+    <section class="home-news" data-main-news aria-labelledby="home-news-title">
+      <header><h2 id="home-news-title">그립학원 주요 안내</h2><a href="/notices.html">전체보기 ›</a></header>
+      <div data-home-news-rows></div>
+    </section>
+    <div class="home-grid">
+      <div class="home-program">
+        <a class="home-program-card math" href="/math.html">
+          <img src="/assets/images/logo/math-logo-wordmark.png" alt="">
+          <h2>매쓰그립 수학</h2>
+          <p>레벨별 심화 · 1:1 맞춤 진도</p>
+          <b>프로그램 보기 →</b>
+        </a>
+        <div data-admission-highlight="math" hidden></div>
       </div>
-    </div>
-    <div class="hero-arrow">클릭하여 수학 페이지로 ↓</div>
-  </a>
-
-  <div class="hero-divider"></div>
-
-  <a href="english.html" class="hero-half hero-eng">
-    <div class="hero-symbol">R G L V</div>
-    <div class="hero-content">
-      <div class="hero-logo-wrap"><img src="assets/images/logo/eng-logo-wordmark.png" alt="잉그립영어 로고"></div>
-      <div class="hero-badge">English Program</div>
-      <h1 class="hero-name">
-        <span>잉그립</span>
-        <span>영어학원</span>
-      </h1>
-      <p class="hero-slogan">손에 잡히는 영어</p>
-      <div class="hero-btn">프로그램 보기 →</div>
-      <div class="hero-stats">
-        <div class="hero-stat">
-          <div class="hero-stat-num">GRIP</div>
-          <div class="hero-stat-label">4단계 성장관리</div>
-        </div>
-        <div class="hero-stat">
-          <div class="hero-stat-num">MBA</div>
-          <div class="hero-stat-label">일정 레벨 이상 심화</div>
-        </div>
-      </div>
-    </div>
-    <div class="hero-arrow">클릭하여 영어 페이지로 ↓</div>
-  </a>
-</section>
-
-<!-- BANNER -->
-<section class="banner">
-  <div class="banner-inner">
-    <p class="banner-title">진단에서 학부모 성장보고까지, 한 흐름으로 관리합니다</p>
-    <div class="stats-grid fade-up">
-      <div class="stat-item">
-        <div class="stat-num c-navy">G</div>
-        <div class="stat-label">Grasp<br>현재 상태 진단</div>
-      </div>
-      <div class="stat-item">
-        <div class="stat-num c-cyan">R</div>
-        <div class="stat-label">Review<br>오답 복습</div>
-      </div>
-      <div class="stat-item">
-        <div class="stat-num c-green">I</div>
-        <div class="stat-label">Internalize<br>학생의 자기화</div>
-      </div>
-      <div class="stat-item">
-        <div class="stat-num c-orange">P</div>
-        <div class="stat-label">Prove<br>학교 시험 증명</div>
+      <div class="home-program">
+        <a class="home-program-card english" href="/english.html">
+          <img src="/assets/images/logo/eng-logo-wordmark.png" alt="">
+          <h2>잉그립 영어</h2>
+          <p>초등 기초 · 중등 내신</p>
+          <b>프로그램 보기 →</b>
+        </a>
+        <div data-admission-highlight="english" hidden></div>
       </div>
     </div>
   </div>
 </section>
-
-<!-- PROGRAMS -->
-<section class="programs" id="programs">
-  <div class="section-header fade-up">
-    <p class="section-tag">Our Programs</p>
-    <h2 class="section-title">수학과 영어, 두 분야의 전문 시스템</h2>
-  </div>
-  <div class="programs-grid">
-    <div class="program-with-notice">
-    <a href="math.html" class="program-card fade-up">
-      <div class="card-header card-header-math">
-        <p class="card-tag">수학 프로그램</p>
-        <h3 class="card-title"><span>매쓰그립</span><span>수학학원</span></h3>
-        <p class="card-subtitle">GRIP 성장관리 · TWC 수업 · DD/PT 맞춤운영</p>
-      </div>
-      <div class="card-body">
-        <ul class="card-features">
-          <li><span class="feat-dot feat-dot-math"></span>DD반 — 레벨별 그룹 심화 + TWC 훈련</li>
-          <li><span class="feat-dot feat-dot-math"></span>PT반 — 1:1 개인 맞춤 진도 + TWC 피드백</li>
-          <li><span class="feat-dot feat-dot-math"></span>GPA — 출결·숙제·태도·평가 종합 관리</li>
-          <li><span class="feat-dot feat-dot-math"></span>MyGrip 일일리포트 + 숙제 피드백 + 월말 성장보고</li>
-          <li><span class="feat-dot feat-dot-math"></span>학교별 기출분석 + 4주 내신관리</li>
-        </ul>
-        <span class="card-btn card-btn-math">자세히 보기 →</span>
-      </div>
-    </a>
-    <div data-math-workshop hidden></div>
-    <div data-admission-highlight="math" hidden></div>
-    </div>
-    <div class="program-with-notice">
-    <a href="english.html" class="program-card fade-up">
-      <div class="card-header card-header-eng">
-        <p class="card-tag">영어 프로그램</p>
-        <h3 class="card-title"><span>잉그립</span><span>영어학원</span></h3>
-        <p class="card-subtitle">GRIP 성장관리 · 레벨별 MBA 심화 · 학교별 내신</p>
-      </div>
-      <div class="card-body">
-        <ul class="card-features">
-          <li><span class="feat-dot feat-dot-eng"></span>파닉스 → 초등 기초/중급/고급</li>
-          <li><span class="feat-dot feat-dot-eng"></span>중등부 내신 특화 프로그램</li>
-          <li><span class="feat-dot feat-dot-eng"></span>특목고·국제중 입시 대비</li>
-          <li><span class="feat-dot feat-dot-eng"></span>백지테스트 시그니처 프로그램</li>
-          <li><span class="feat-dot feat-dot-eng"></span>MyGrip 수업 기록 + 학교별 4주 내신 관리</li>
-        </ul>
-        <span class="card-btn card-btn-eng">자세히 보기 →</span>
-      </div>
-    </a>
-    <div data-admission-highlight="english" hidden></div>
-    </div>
-  </div>
-</section>
+<div class="home-content">
 
 <!-- DIRECTOR -->
 <section class="director" id="director">
@@ -671,126 +292,14 @@ footer{background:#111;padding:0;}
   </div>
 </section>
 
-<!-- CONTACT -->
-<section class="contact" id="contact">
-  <div class="contact-hero fade-up">
-    <div class="contact-hero-inner">
-      <p class="contact-hero-tag">Student Consultation</p>
-      <h2 class="contact-hero-title">우리아이에게 맞는 상담,<br>지금 신청하세요</h2>
-      <p class="contact-hero-desc">남겨주신 내용을 확인후 업무시간에 순차적으로 연락드립니다.</p>
-      <div class="contact-phone-wrap">
-        <span class="contact-phone-label">빠른 전화상담</span>
-        <a href="tel:010-5612-5673" class="contact-phone-num">010-5612-5673</a>
-      </div>
-      <a href="/apply?source=homepage" target="_blank" class="contact-hero-btn">입학상담 신청서 작성 →</a>
-    </div>
-  </div>
-</section>
-
-<!-- FLOATING CONSULT BTN -->
-<div class="floating-consult">
-  <a href="https://talk.naver.com/W5XRAC" target="_blank" class="floating-naver" title="네이버톡 상담">
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M16.273 12.845L7.376 0H0v24h7.727V11.155L16.624 24H24V0h-7.727z"/></svg>
-  </a>
-  <span class="floating-label">무료상담</span>
 </div>
-
-<!-- CHATBOT -->
-<div class="chatbot-wrap" id="chatbotWrap">
-  <div class="chatbot-window" id="chatbotWindow">
-    <div class="chatbot-header">
-      <div class="chatbot-avatar">🎓</div>
-      <div class="chatbot-header-info">
-        <div class="chatbot-header-name">매쓰그립·잉그립 상담봇</div>
-        <div class="chatbot-header-status">● 온라인 · 즉시 답변</div>
-      </div>
-      <button class="chatbot-close" onclick="toggleChat()">✕</button>
-    </div>
-    <div class="chatbot-body" id="chatbotBody">
-      <div class="chat-msg bot">
-        <div class="chat-bubble">안녕하세요! 👋 매쓰그립 · 잉그립 학원에 오신 것을 환영합니다. 무엇이 궁금하신가요?</div>
-        <div class="chat-chips">
-          <span class="chat-chip" onclick="askFaq('location')">📍 위치</span>
-          <span class="chat-chip" onclick="askFaq('time')">🕐 수업시간</span>
-          <span class="chat-chip" onclick="askFaq('fee')">💰 수강료</span>
-          <span class="chat-chip" onclick="askFaq('level')">📝 레벨테스트 신청</span>
-          <span class="chat-chip" onclick="askFaq('shuttle')">🚌 셔틀버스</span>
-          <span class="chat-chip" onclick="askFaq('register')">✅ 등록방법</span>
-        </div>
-      </div>
-    </div>
-    <div class="chatbot-footer">
-      <input class="chatbot-input" id="chatbotInput" placeholder="질문을 입력하세요..." onkeydown="if(event.key==='Enter')sendChat()">
-      <button class="chatbot-send" onclick="sendChat()">➤</button>
-    </div>
-  </div>
-  <button class="chatbot-btn" onclick="toggleChat()" id="chatbotBtn">
-    💬
-    <span class="chatbot-badge" id="chatbotBadge">1</span>
-  </button>
-</div>
-
-<!-- EXIT POPUP -->
-<div class="exit-overlay" id="exitOverlay">
-  <div class="exit-modal">
-    <div class="exit-modal-top">
-      <div class="exit-emoji">🎯</div>
-      <div class="exit-title">잠깐! 아직 결정하지 않으셨나요?</div>
-      <div class="exit-sub">지금 무료 입학상담을 신청하시면<br>아이 맞춤 학습 플랜을 제안해 드립니다.</div>
-    </div>
-    <div class="exit-modal-body">
-      <ul class="exit-benefits">
-        <li><span class="exit-check">✓</span> 무료 레벨테스트 제공</li>
-        <li><span class="exit-check">✓</span> 1:1 맞춤 학습 상담</li>
-        <li><span class="exit-check">✓</span> 부담 없는 체험 수업</li>
-        <li><span class="exit-check">✓</span> 25년 경력 원장 직접 상담</li>
-      </ul>
-      <div class="exit-btns">
-        <a href="/apply?source=homepage" target="_blank" class="exit-btn-main" onclick="closeExit()">무료 입학상담 신청하기 →</a>
-        <a href="https://talk.naver.com/W5XRAC" target="_blank" class="exit-btn-naver" onclick="closeExit()">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="white" style="vertical-align:middle;margin-right:6px;"><path d="M16.273 12.845L7.376 0H0v24h7.727V11.155L16.624 24H24V0h-7.727z"/></svg>
-          네이버 톡으로 바로 문의
-        </a>
-        <button class="exit-btn-close" onclick="closeExit()">괜찮아요, 그냥 볼게요</button>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- FOOTER -->
-<footer>
-  <div class="footer-logo-row">
-    <img src="assets/images/logo/math-logo-wordmark.png" alt="매쓰그립 수학학원">
-    <div style="width:1px;height:20px;background:#333;"></div>
-    <img src="assets/images/logo/eng-logo-wordmark.png" alt="잉그립 영어학원">
-  </div>
-  <div class="footer-quicklinks">
-    <a href="math.html" class="fql-item">
-      <div class="fql-icon">📐</div>
-      <div class="fql-label">수학프로그램<br>소개</div>
-    </a>
-    <a href="english.html" class="fql-item">
-      <div class="fql-icon">📖</div>
-      <div class="fql-label">영어프로그램<br>소개</div>
-    </a>
-  </div>
-  <div class="footer-bottom footer-inner">
-    <p class="footer-brand"><img src="assets/images/logo/grip-icon.png" alt=""><span>매쓰그립 수학학원 · 잉그립 영어학원</span></p>
-    <address class="footer-details">
-      <span>대표자: 서명은</span>
-      <span>주소: 서울특별시 서대문구 가재울미래로 17, 6·7층</span>
-      <span>사업자등록번호: 652-91-01389</span>
-      <a href="tel:02-3152-5678">전화: 02-3152-5678</a>
-      <a href="mailto:mikesuh1256@gmail.com">이메일: mikesuh1256@gmail.com</a>
-    </address>
-    <div class="footer-social">
-      <a href="https://www.youtube.com/@mikesuh1256" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="5" fill="#ff0033"/><path d="M10 8.5 16 12l-6 3.5z" fill="#fff"/></svg><span>유튜브</span></a>
-      <a href="https://blog.naver.com/mikesuh7" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#03c75a"/><path d="M6 5.5h4.1l4 6.1V5.5H18v13h-4.1l-4-6.1v6.1H6z" fill="#fff"/></svg><span>네이버 블로그</span></a>
-      <a href="https://talk.naver.com/W5XRAC" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v14H10l-5 4v-4H3z" rx="4" fill="#03c75a"/><path d="M7 7h3l4 5V7h3v7h-3l-4-5v5H7z" fill="#fff"/></svg><span>네이버톡 상담</span></a>
-      <a href="/apply?source=homepage" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#19b1c6"/><path d="M7 12h9m-3.5-3.5L16 12l-3.5 3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>상담신청</span></a>
-    </div>
-    <p class="footer-copy">© 2026 매쓰그립 수학학원 · 잉그립 영어학원. All rights reserved.</p>
-  </div>
+</main>
+<footer class="home-bottom">
+  <strong>매쓰그립 수학학원 · 잉그립 영어학원</strong>
+  <address>서울 서대문구 가재울미래로 17, 6·7층</address>
+  <a href="tel:02-3152-5678">02-3152-5678</a>
+  <a href="https://talk.naver.com/W5XRAC">네이버톡</a>
+  <p class="home-footer-meta">대표자 서명은 · 사업자등록번호 652-91-01389</p>
 </footer>
 
 <script>
@@ -800,168 +309,6 @@ const observer = new IntersectionObserver((entries) => {
 }, {threshold:0.12});
 document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
 
-// Count-up animation
-function countUp(el) {
-  const target = parseInt(el.dataset.count);
-  const suffix = el.dataset.suffix || '';
-  let current = 0;
-  const duration = 1800;
-  const step = target / (duration / 16);
-  const timer = setInterval(() => {
-    current = Math.min(current + step, target);
-    el.textContent = Math.floor(current) + suffix;
-    if(current >= target) clearInterval(timer);
-  }, 16);
-}
-const countObserver = new IntersectionObserver((entries) => {
-  entries.forEach(e => {
-    if(e.isIntersecting) {
-      e.target.querySelectorAll('[data-count]').forEach(countUp);
-      countObserver.unobserve(e.target);
-    }
-  });
-}, {threshold:0.3});
-document.querySelectorAll('.stats-grid').forEach(el => countObserver.observe(el));
-
-// =====================
-// CHATBOT
-// =====================
-const FAQ = {
-  location: {
-    q: '📍 위치가 어디인가요?',
-    a: '서울 서대문구 가재울미래로 17, 7층에 위치해 있습니다. 가재울역 근처라 교통이 편리합니다! 🏢'
-  },
-  time: {
-    q: '🕐 수업 시간은 어떻게 되나요?',
-    a: '수학은 평일 오후 3시~9시 운영하며, 영어는 월·수·금 3-5시 / 화·목 3:30-6시 수업이 있습니다. 자세한 시간표는 상담 후 안내 드립니다! 📅'
-  },
-  fee: {
-    q: '💰 수강료는 얼마인가요?',
-    a: '수강료는 학년, 수업 방식(DD반/PT반)에 따라 다릅니다. 레벨테스트 후 맞춤 상담을 통해 정확히 안내해 드릴게요. 무료 상담 신청해 주세요! 😊'
-  },
-  level: {
-    q: '📝 레벨테스트는 어떻게 하나요?',
-    a: '레벨테스트는 현재 무료 진행중입니다. 아래 신청서를 작성해주시면 확인후 연락드립니다. 결과에 따라 최적의 반을 배치해드립니다. 📋'
-  },
-  shuttle: {
-    q: '🚌 셔틀버스가 있나요?',
-    a: '네, 등하원 셔틀버스를 운행하고 있습니다! 운행 노선은 상담 시 자세히 안내해 드리겠습니다. 🚌'
-  },
-  register: {
-    q: '✅ 등록은 어떻게 하나요?',
-    a: '레벨테스트 → 상담 → 수업 배정 순서로 진행됩니다. 아래 입학상담 신청 또는 네이버 톡으로 연락 주시면 바로 안내해 드립니다! 🎯'
-  }
-};
-
-const KEYWORD_MAP = [
-  { keys: ['위치', '어디', '주소', '가재울', '오는 길'], type: 'location' },
-  { keys: ['시간', '몇 시', '수업 시간', '운영', '스케줄'], type: 'time' },
-  { keys: ['수강료', '비용', '가격', '얼마', '월비', '학원비'], type: 'fee' },
-  { keys: ['레벨', '테스트', '레벨테스트', '시험'], type: 'level' },
-  { keys: ['셔틀', '버스', '차'], type: 'shuttle' },
-  { keys: ['등록', '신청', '입학', '가입', '어떻게'], type: 'register' },
-];
-
-function toggleChat() {
-  const win = document.getElementById('chatbotWindow');
-  const badge = document.getElementById('chatbotBadge');
-  if (win.classList.toggle('open')) window.gripChatMetric?.('chat_open');
-  if (badge) badge.style.display = 'none';
-}
-
-function addMsg(text, type, chips) {
-  const body = document.getElementById('chatbotBody');
-  const div = document.createElement('div');
-  div.className = `chat-msg ${type}`;
-  div.innerHTML = `<div class="chat-bubble">${text}</div>`;
-  if (chips) {
-    const chipDiv = document.createElement('div');
-    chipDiv.className = 'chat-chips';
-    chipDiv.innerHTML = chips;
-    div.appendChild(chipDiv);
-  }
-  body.appendChild(div);
-  body.scrollTop = body.scrollHeight;
-}
-
-function askFaq(type) {
-  const faq = FAQ[type];
-  if (!faq) return;
-  window.gripChatMetric?.('chat_question');
-  addMsg(faq.q, 'user');
-  setTimeout(() => {
-    const extra = type === 'level'
-      ? `<br><br><a href="/apply?source=homepage" target="_blank" style="display:inline-block;margin-top:6px;padding:8px 16px;background:#1e2a6d;color:#fff;border-radius:16px;font-size:12px;font-weight:600;text-decoration:none;">레벨테스트 신청하기 →</a>`
-      : (['fee', 'register'].includes(type)
-        ? `<br><br><a href="https://talk.naver.com/W5XRAC" target="_blank" style="display:inline-block;margin-top:6px;padding:6px 14px;background:#03C75A;color:#fff;border-radius:16px;font-size:12px;font-weight:600;text-decoration:none;">네이버 톡 상담 →</a>`
-        : '');
-    addMsg(faq.a + extra, 'bot',
-      `<span class="chat-chip" onclick="askFaq('location')">📍 위치</span>
-       <span class="chat-chip" onclick="askFaq('time')">🕐 수업시간</span>
-       <span class="chat-chip" onclick="askFaq('fee')">💰 수강료</span>`
-    );
-  }, 400);
-}
-
-function sendChat() {
-  const input = document.getElementById('chatbotInput');
-  const text = input.value.trim();
-  if (!text) return;
-  window.gripChatMetric?.('chat_question');
-  addMsg(text, 'user');
-  input.value = '';
-  setTimeout(() => {
-    const lower = text;
-    const matched = KEYWORD_MAP.find(k => k.keys.some(kw => lower.includes(kw)));
-    if (matched) {
-      askFaq(matched.type);
-    } else {
-      addMsg(
-        '죄송합니다, 해당 질문은 담당 선생님께서 직접 답변 드릴게요! 아래로 연락 주시면 빠르게 도움드리겠습니다. 😊',
-        'bot',
-        `<a href="https://talk.naver.com/W5XRAC" target="_blank" style="display:inline-block;padding:6px 14px;background:#03C75A;color:#fff;border-radius:16px;font-size:12px;font-weight:600;text-decoration:none;">네이버 톡 상담 →</a>`
-      );
-    }
-  }, 400);
-}
-
-// =====================
-// EXIT INTENT POPUP
-// =====================
-let exitShown = false;
-
-function showExit() {
-  if (exitShown || sessionStorage.getItem('exitShown') || document.querySelector('.workshop-dialog[open]')) return;
-  exitShown = true;
-  sessionStorage.setItem('exitShown', '1');
-  document.getElementById('exitOverlay').classList.add('show');
-}
-
-function closeExit() {
-  document.getElementById('exitOverlay').classList.remove('show');
-}
-
-// Desktop: mouse leaves toward top
-document.addEventListener('mouseleave', (e) => {
-  if (e.clientY < 20) showExit();
-});
-
-// Mobile: rapid scroll up
-let lastScrollY = window.scrollY;
-let lastScrollTime = Date.now();
-window.addEventListener('scroll', () => {
-  const now = Date.now();
-  const delta = lastScrollY - window.scrollY;
-  const timeDiff = now - lastScrollTime;
-  if (delta > 80 && timeDiff < 300 && window.scrollY > 300) showExit();
-  lastScrollY = window.scrollY;
-  lastScrollTime = now;
-}, { passive: true });
-
-// Close on overlay click
-document.getElementById('exitOverlay').addEventListener('click', (e) => {
-  if (e.target === e.currentTarget) closeExit();
-});
 </script>
 <script>
 /* 방문 통계 (그립허브 원장용 '홈페이지 통계' 메뉴에서 집계) */
@@ -969,29 +316,10 @@ document.getElementById('exitOverlay').addEventListener('click', (e) => {
 if(/bot|crawler|spider/i.test(navigator.userAgent))return;
 var v=localStorage.getItem('mgvid');
 if(!v){v=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem('mgvid',v);}
-var p=JSON.stringify({path:location.pathname,ref:document.referrer||'',vid:v,ua:navigator.userAgent,chatbot:true});
+var p=JSON.stringify({path:location.pathname,ref:document.referrer||'',vid:v,ua:navigator.userAgent});
 if(navigator.sendBeacon){navigator.sendBeacon('https://staff.megrip.com/api/track',p);}
 else{fetch('https://staff.megrip.com/api/track',{method:'POST',body:p,mode:'no-cors',keepalive:true});}
 var vs={};
-var chatSeen = new Set();
-window.gripChatMetric = function(event) {
-  if (chatSeen.has(event)) return;
-  chatSeen.add(event);
-  const body = JSON.stringify({path: location.pathname, vid: v, ua: navigator.userAgent, ev: event});
-  try {
-    if (!navigator.sendBeacon?.('https://staff.megrip.com/api/track', body)) {
-      fetch('https://staff.megrip.com/api/track', {method: 'POST', body, mode: 'no-cors', keepalive: true}).catch(() => {});
-    }
-  } catch {}
-};
-document.getElementById('chatbotBody')?.addEventListener('click', event => {
-  const link = event.target.closest('a[href]');
-  if (!link) return;
-  const url = new URL(link.href);
-  if (url.hostname === 'talk.naver.com' || (url.origin === location.origin && url.pathname === '/apply')) {
-    window.gripChatMetric('chat_link');
-  }
-});
 document.addEventListener('play',function(ev){try{
 var el=ev.target;if(!el||el.tagName!=='VIDEO')return;
 var nm=el.getAttribute('data-title')||el.getAttribute('title')||(el.currentSrc||el.src||'').split('/').pop().split('?')[0]||'video';

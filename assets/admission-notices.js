@@ -2,8 +2,8 @@
   const highlights = [...document.querySelectorAll('[data-admission-highlight]')];
   const list = document.querySelector('[data-admission-list]');
   const mainNews = document.querySelector('[data-main-news]');
+  const homeTitle = document.querySelector('[data-home-title]');
   const message = document.querySelector('[data-admission-message]');
-  const workshopSlot = document.querySelector('[data-math-workshop]');
   const workshopId = 'khpaFqjS5ln4vFnp3TrX';
 
   function element(tag, content, className) {
@@ -54,56 +54,6 @@
     }
   }
 
-  function renderWorkshop(notice) {
-    if (notice.applyUrl !== 'https://staff.megrip.com/apply/' + workshopId) return;
-
-    const card = element('article', '', 'workshop-card');
-    card.append(element('h3', notice.title), workshopContent(notice));
-    const label = (notice.linkLabel || '무료특강 신청하기') + ' →';
-    const cardLink = applyLink(notice, label, 'admission-apply');
-    card.append(cardLink);
-    appendWorkshopPosters(card, notice);
-    workshopSlot.append(card);
-    workshopSlot.hidden = false;
-
-    const dayKey = 'grip-workshop-day-' + workshopId;
-    const visitKey = 'grip-workshop-visit-' + workshopId;
-    const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Seoul' }).format(new Date());
-    try {
-      if (localStorage.getItem(dayKey) === today || sessionStorage.getItem(visitKey) === today) return;
-    } catch { /* Storage may be unavailable in some browsers. */ }
-    if (document.querySelector('#exitOverlay.show, dialog[open]')) return;
-
-    const dialog = element('dialog', '', 'workshop-dialog');
-    dialog.setAttribute('aria-labelledby', 'workshop-dialog-title');
-    const heading = element('h2', notice.title);
-    heading.id = 'workshop-dialog-title';
-    const close = element('button', '닫기', 'workshop-close');
-    close.type = 'button';
-    close.autofocus = true;
-    close.addEventListener('click', () => dialog.close());
-    const skip = element('button', '오늘 하루 보지 않기', 'workshop-close');
-    skip.type = 'button';
-    skip.addEventListener('click', () => {
-      try { localStorage.setItem(dayKey, today); } catch { /* Closing still works. */ }
-      dialog.close();
-    });
-    const footer = element('div', '', 'workshop-actions');
-    footer.append(skip, close);
-    const body = element('div', '', 'workshop-dialog-body');
-    body.tabIndex = 0;
-    body.setAttribute('role', 'region');
-    body.setAttribute('aria-label', '특강 상세 안내와 포스터');
-    body.append(workshopContent(notice));
-    appendWorkshopPosters(body, notice);
-    dialog.append(heading, body, applyLink(notice, label, 'admission-apply'), footer);
-    dialog.addEventListener('close', () => dialog.remove(), { once: true });
-    document.body.append(dialog);
-    if (typeof dialog.showModal !== 'function') { dialog.remove(); return; }
-    dialog.showModal();
-    try { sessionStorage.setItem(visitKey, today); } catch { /* The card remains available. */ }
-  }
-
   function renderNotice(notice) {
     const item = element('article', '', 'admission-notice');
     item.id = 'notice-'+notice.id;
@@ -141,28 +91,56 @@
     return item;
   }
 
+  function renderHomepage(notices, settings, partial) {
+    const available = notices.filter(notice => ['open', 'upcoming', 'notice'].includes(notice.status));
+    const recruiting = available.some(notice => {
+      const text = notice.kind + ' ' + notice.title;
+      return (notice.status === 'open' || notice.status === 'notice')
+        && !/설문|만족도|강사\s*모집/.test(text) && /설명회|모집|특강|모닝\s*스터디|윈터\s*스쿨/.test(text);
+    });
+    const preview = new URLSearchParams(location.search).get('layout');
+    const mode = preview === '1' || preview === '2' ? preview : settings?.mode;
+    const layout = mode === '1' || mode === '2' ? mode : recruiting || partial ? '2' : '1';
+    const defaultEnding = layout === '1' ? '성장이 보입니다.' : '아이의 성장이 보입니다.';
+    const headline = settings?.['headline' + layout] || '공부가 손에 잡히면,\n' + defaultEnding;
+    homeTitle.replaceChildren(...headline.split('\n').flatMap((line, i) => i ? [' ', element('span', line)] : [element('span', line)]));
+    document.documentElement.dataset.homeLayout = layout;
+    document.querySelector('[data-home-nav-notices]').hidden = layout !== '1';
+    mainNews.hidden = layout !== '2';
+    if (layout === '1') {
+      for (const slot of highlights) {
+        const notice = available.find(item => item.status === 'open' && item.subject === slot.dataset.admissionHighlight);
+        if (!notice) continue;
+        const link = element('a', notice.title + ' →', 'home-subject-notice');
+        link.href = '/notices.html#notice-' + encodeURIComponent(notice.id);
+        slot.replaceChildren(link);
+        slot.hidden = false;
+      }
+      return;
+    }
+    const rows = mainNews.querySelector('[data-home-news-rows]');
+    const leading = available.slice(0, 2);
+    const third = available.find(item => item.subject === 'english' && !leading.some(n => n.subject === 'english'))
+      || available[2];
+    if (third && !leading.includes(third)) leading.push(third);
+    rows.replaceChildren(...leading.map(notice => {
+      const link = element('a', '', 'home-news-row');
+      link.href = '/notices.html#notice-' + encodeURIComponent(notice.id);
+      const subject = { math: '수학', english: '영어', essay: '논술' }[notice.subject] || '학원';
+      const arrow = element('small', '›');
+      arrow.setAttribute('aria-hidden', 'true');
+      link.append(element('span', subject, notice.subject), element('strong', notice.title), arrow);
+      return link;
+    }));
+    if (!leading.length) rows.append(element('p', partial ? '공지사항에서 소식을 확인해 주세요.' : '현재 게시된 주요 안내가 없습니다.'));
+  }
+
   async function load() {
     try {
       const response = await fetch('/api/admission-notices');
       if (!response.ok) throw new Error('Notice feed unavailable');
-      const { notices, partial } = await response.json();
-      const open = notices.filter(notice => notice.status === 'open');
-      const workshop = open.find(notice => (notice.formId || notice.id) === workshopId && notice.applyUrl);
-      if (workshopSlot && workshop) renderWorkshop(workshop);
-      if(mainNews){
-        for(const n of notices.filter(n=>n.featured && ['open','upcoming','notice'].includes(n.status)).slice(0,2)){
-          const a=element('a','','news-row');a.href='/notices.html#notice-'+encodeURIComponent(n.id);
-          a.append(element('span',({math:'수학',english:'영어',all:'학원'})[n.subject]||'학원',n.subject),element('b',n.title),element('small',n.status==='open'?'신청 중 ›':n.status==='upcoming'?'접수 예정 ›':'안내 ›'));
-          mainNews.append(a);mainNews.hidden=false;
-        }
-      }
-      for (const slot of highlights) {
-        const notice = open.find(item => item.subject === slot.dataset.admissionHighlight && (!workshopSlot || item !== workshop))
-          || open.find(item => item.subject === 'all' && item.kind === '설명회');
-        if (!notice) continue;
-        slot.append(applyLink(notice, `${notice.title} 신청하기 →`, 'admission-highlight'));
-        slot.hidden = false;
-      }
+      const { notices, partial, homepage } = await response.json();
+      if (homeTitle) renderHomepage(notices, homepage, partial);
       if (list) {
         const groups = [
           ['', notices.filter(notice => notice.status !== 'closed')],
@@ -180,9 +158,10 @@
           : notices.length ? '' : '등록된 소식이 없습니다.';
       }
     } catch {
+      if (homeTitle) renderHomepage([], null, true);
       if (message) message.textContent = '소식을 불러오지 못했습니다. 잠시 후 다시 확인해 주세요.';
     }
   }
 
-  if (highlights.length || list || workshopSlot) load();
+  if (homeTitle || list) load();
 })();
