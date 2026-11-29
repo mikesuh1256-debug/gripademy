@@ -69,9 +69,9 @@ module.exports = async (req, res) => {
     const status=linked?(form?.status||'unavailable'):'notice';
     const subject=n.subject==='all' && form?.subject ? form.subject : n.subject;
     return {...n,subject,title:String(n.title||'').replace(/^\[(?:매쓰그립수학|잉그립영어|씨앤에이논술)\]\s*/,''),formId:linked,status,endDate:form?.endDate||'',applyUrl:linked?form?.applyUrl:n.link,
-      ...(linked===mathWorkshopId && form ? {title:form.title,detail:form.detail,workshopPosters:form.workshopPosters} : {})};
+      ...(linked===mathWorkshopId && form ? {workshopPosters:form.workshopPosters} : {})};
   }));
-  const notices=[...selected,...legacy.filter(f=>!selected.some(n=>n.formId===f.id))];
+  const notices=[...selected,...legacy.filter(f=>f.id!==mathWorkshopId && !selected.some(n=>n.formId===f.id))];
   res.setHeader('Cache-Control', partial ? 'no-store' : 'public, max-age=0, s-maxage=30');
   return res.status(notices.length || !partial ? 200 : 503).json({ notices, partial });
 };

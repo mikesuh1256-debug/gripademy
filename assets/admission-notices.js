@@ -19,7 +19,21 @@
     return link;
   }
 
+  function sectionedNotice(detail) {
+    if (typeof detail !== 'string' || !detail.startsWith('## ')) return null;
+    const content = element('div', '', 'workshop-content sectioned-notice');
+    for (const section of detail.slice(3).split(/\n## /)) {
+      const [title, ...lines] = section.split('\n');
+      const group = element('section', '');
+      group.append(element('h4', title), element('p', lines.join('\n').trim(), 'admission-notice-detail'));
+      content.append(group);
+    }
+    return content;
+  }
+
   function workshopContent(notice) {
+    const shared = sectionedNotice(notice.detail);
+    if (shared) return shared;
     const content = element('div', '', 'workshop-content');
     const [schedule, audience, seats, venue] = String(notice.detail || '').split('\n')[0].split(' · ');
     content.append(element('p', '“이 상자는 왜 각기둥이라고 할까요?” 이름을 맞히는 건 쉬워도 이유를 설명하려면 도형을 한 번 더 보게 됩니다. 가재울·서대문 초5 학생들과 이 질문으로 6학년 1학기 ‘각기둥과 각뿔’ 단원을 시작합니다.', 'workshop-intro'));
@@ -122,8 +136,18 @@
     if(notice.status==='closed') {item.classList.add('admission-ended');item.replaceChildren(element('h3',notice.title),element('span','신청완료','admission-status'));return item}
     const isWorkshop = (notice.formId || notice.id) === workshopId;
     if (isWorkshop) item.append(workshopContent(notice));
-    else if (notice.detail) item.append(element('p', notice.detail, 'admission-notice-detail'));
-    for(const src of notice.images||[]){const img=document.createElement('img');img.src=src;img.alt=notice.title+' 첨부 이미지';img.loading='lazy';img.style.maxWidth='100%';item.append(img)}
+    else if (notice.detail) item.append(sectionedNotice(notice.detail) || element('p', notice.detail, 'admission-notice-detail'));
+    const appendImages = () => {
+      for (const src of notice.images || []) {
+        const img = element('img', '', 'workshop-poster');
+        img.src = src;
+        img.alt = notice.title + ' 첨부 이미지';
+        img.loading = 'lazy';
+        item.append(img);
+      }
+    };
+    const sectioned = notice.detail?.startsWith('## ');
+    if (!isWorkshop && !sectioned) appendImages();
     if(notice.status==='notice' && notice.applyUrl) item.append(applyLink(notice,'관련 링크 →','admission-apply'));
     if (notice.endDate) item.append(element('p', `접수 마감 ${notice.endDate.replaceAll('-', '.')}`));
     if (notice.status === 'open') {
@@ -131,6 +155,7 @@
       item.append(applyLink(notice, (isWorkshop ? '무료특강 신청하기' : topic)+' →', 'admission-apply'));
     }
     if (isWorkshop) appendWorkshopPosters(item, notice);
+    else if (sectioned) appendImages();
     return item;
   }
 
