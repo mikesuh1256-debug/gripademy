@@ -865,7 +865,7 @@ const KEYWORD_MAP = [
 function toggleChat() {
   const win = document.getElementById('chatbotWindow');
   const badge = document.getElementById('chatbotBadge');
-  win.classList.toggle('open');
+  if (win.classList.toggle('open')) window.gripChatMetric?.('chat_open');
   if (badge) badge.style.display = 'none';
 }
 
@@ -887,6 +887,7 @@ function addMsg(text, type, chips) {
 function askFaq(type) {
   const faq = FAQ[type];
   if (!faq) return;
+  window.gripChatMetric?.('chat_question');
   addMsg(faq.q, 'user');
   setTimeout(() => {
     const extra = type === 'level'
@@ -906,6 +907,7 @@ function sendChat() {
   const input = document.getElementById('chatbotInput');
   const text = input.value.trim();
   if (!text) return;
+  window.gripChatMetric?.('chat_question');
   addMsg(text, 'user');
   input.value = '';
   setTimeout(() => {
@@ -967,10 +969,29 @@ document.getElementById('exitOverlay').addEventListener('click', (e) => {
 if(/bot|crawler|spider/i.test(navigator.userAgent))return;
 var v=localStorage.getItem('mgvid');
 if(!v){v=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem('mgvid',v);}
-var p=JSON.stringify({path:location.pathname,ref:document.referrer||'',vid:v,ua:navigator.userAgent});
+var p=JSON.stringify({path:location.pathname,ref:document.referrer||'',vid:v,ua:navigator.userAgent,chatbot:true});
 if(navigator.sendBeacon){navigator.sendBeacon('https://staff.megrip.com/api/track',p);}
 else{fetch('https://staff.megrip.com/api/track',{method:'POST',body:p,mode:'no-cors',keepalive:true});}
 var vs={};
+var chatSeen = new Set();
+window.gripChatMetric = function(event) {
+  if (chatSeen.has(event)) return;
+  chatSeen.add(event);
+  const body = JSON.stringify({path: location.pathname, vid: v, ua: navigator.userAgent, ev: event});
+  try {
+    if (!navigator.sendBeacon?.('https://staff.megrip.com/api/track', body)) {
+      fetch('https://staff.megrip.com/api/track', {method: 'POST', body, mode: 'no-cors', keepalive: true}).catch(() => {});
+    }
+  } catch {}
+};
+document.getElementById('chatbotBody')?.addEventListener('click', event => {
+  const link = event.target.closest('a[href]');
+  if (!link) return;
+  const url = new URL(link.href);
+  if (url.hostname === 'talk.naver.com' || (url.origin === location.origin && url.pathname === '/apply')) {
+    window.gripChatMetric('chat_link');
+  }
+});
 document.addEventListener('play',function(ev){try{
 var el=ev.target;if(!el||el.tagName!=='VIDEO')return;
 var nm=el.getAttribute('data-title')||el.getAttribute('title')||(el.currentSrc||el.src||'').split('/').pop().split('?')[0]||'video';
