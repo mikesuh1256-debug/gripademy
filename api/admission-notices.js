@@ -40,9 +40,22 @@ module.exports = async (req, res) => {
     return res.status(405).json({ error: 'method_not_allowed' });
   }
   const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Seoul' }).format(new Date());
-  const results = await Promise.allSettled(publishedForms.map(entry => readNotice(entry, today)));
-  const notices = results.filter(result => result.status === 'fulfilled').map(result => result.value);
-  const partial = notices.length !== publishedForms.length;
+  const [results, feed] = await Promise.all([
+    Promise.allSettled(publishedForms.map(entry => readNotice(entry, today))),
+    fetch(gripHub+'/api/homepage-notices',{signal:AbortSignal.timeout(4500)}).then(r=>r.ok?r.json():null).catch(()=>null)
+  ]);
+  const legacy = results.filter(result => result.status === 'fulfilled').map(result => result.value);
+  let partial = legacy.length !== publishedForms.length || !Array.isArray(feed?.notices);
+  const selected = await Promise.all((feed?.notices||[]).map(async n=>{
+    const linked=n.formId || String(n.link||'').match(/^https:\/\/(?:my|staff)\.megrip\.com\/apply\/([\w-]+)\/?(?:[?#].*)?$/)?.[1];
+    let form=legacy.find(f=>f.id===linked);
+    if(linked && !form && /^[\w-]+$/.test(linked)) {
+      try{form=await readNotice({id:linked,subject:n.subject},today)}catch{partial=true}
+    }
+    const status=linked?(form?.status||'unavailable'):'notice';
+    return {...n,formId:linked,status,endDate:form?.endDate||'',applyUrl:linked?form?.applyUrl:n.link};
+  }));
+  const notices=[...selected,...legacy.filter(f=>!selected.some(n=>n.formId===f.id))];
   res.setHeader('Cache-Control', partial ? 'no-store' : 'public, max-age=0, s-maxage=30');
   return res.status(notices.length || !partial ? 200 : 503).json({ notices, partial });
 };

@@ -1,6 +1,7 @@
 (() => {
   const highlights = [...document.querySelectorAll('[data-admission-highlight]')];
   const list = document.querySelector('[data-admission-list]');
+  const mainNews = document.querySelector('[data-main-news]');
   const message = document.querySelector('[data-admission-message]');
 
   function element(tag, content, className) {
@@ -18,15 +19,19 @@
 
   function renderNotice(notice) {
     const item = element('article', '', 'admission-notice');
+    item.id = 'notice-'+notice.id;
     const subjects = { math: '매쓰그립', english: '잉그립', all: '그립학원' };
-    const states = { open: '접수 중', upcoming: '접수 예정', closed: '신청완료' };
+    const states = { open: '접수 중', upcoming: '접수 예정', closed: '신청완료', notice:'안내', unavailable:'접수 확인 중' };
     const header = element('div', '', 'admission-notice-meta');
     header.append(
       element('span', `${subjects[notice.subject]} · ${notice.kind}`),
       element('span', states[notice.status], `admission-status admission-status--${notice.status}`),
     );
     item.append(header, element('h3', notice.title));
+    if(notice.status==='closed') return item;
     if (notice.detail) item.append(element('p', notice.detail, 'admission-notice-detail'));
+    for(const src of notice.images||[]){const img=document.createElement('img');img.src=src;img.alt=notice.title+' 첨부 이미지';img.loading='lazy';img.style.maxWidth='100%';item.append(img)}
+    if(notice.status==='notice' && notice.applyUrl) item.append(applyLink(notice,'관련 링크 →','admission-apply'));
     if (notice.endDate) item.append(element('p', `접수 마감 ${notice.endDate.replaceAll('-', '.')}`));
     if (notice.status === 'open') item.append(applyLink(notice, '외부생 신청하기 →', 'admission-apply'));
     return item;
@@ -38,6 +43,13 @@
       if (!response.ok) throw new Error('Notice feed unavailable');
       const { notices, partial } = await response.json();
       const open = notices.filter(notice => notice.status === 'open');
+      if(mainNews){
+        for(const n of notices.filter(n=>n.featured && ['open','upcoming','notice'].includes(n.status)).slice(0,2)){
+          const a=element('a','','news-row');a.href='/notices.html#notice-'+encodeURIComponent(n.id);
+          a.append(element('span',({math:'수학',english:'영어',all:'학원'})[n.subject]||'학원',n.subject),element('b',n.title),element('small',n.status==='open'?'신청 중 ›':n.status==='upcoming'?'접수 예정 ›':'안내 ›'));
+          mainNews.append(a);mainNews.hidden=false;
+        }
+      }
       for (const slot of highlights) {
         const notice = open.find(item => item.subject === slot.dataset.admissionHighlight)
           || open.find(item => item.subject === 'all' && item.kind === '설명회');
@@ -56,6 +68,7 @@
           section.append(element('h2', title), ...entries.map(renderNotice));
           list.append(section);
         }
+        if(location.hash.startsWith('#notice-'))document.getElementById(location.hash.slice(1))?.scrollIntoView();
         message.textContent = partial ? '일부 소식을 불러오지 못했습니다. 잠시 후 다시 확인해 주세요.'
           : notices.length ? '' : '등록된 소식이 없습니다.';
       }
