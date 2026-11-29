@@ -64,7 +64,7 @@
   }
 
   function appendWorkshopPosters(parent, notice) {
-    for (const src of notice.workshopPosters || []) {
+    for (const src of notice.formPosters || []) {
       const image = element('img', '', 'workshop-poster');
       image.src = src;
       image.alt = notice.title + ' 안내 포스터';
@@ -78,7 +78,8 @@
 
     const card = element('article', '', 'workshop-card');
     card.append(element('h3', notice.title), workshopContent(notice));
-    const cardLink = applyLink(notice, '무료특강 신청하기 →', 'admission-apply');
+    const label = (notice.linkLabel || '무료특강 신청하기') + ' →';
+    const cardLink = applyLink(notice, label, 'admission-apply');
     card.append(cardLink);
     appendWorkshopPosters(card, notice);
     workshopSlot.append(card);
@@ -114,7 +115,7 @@
     body.setAttribute('aria-label', '특강 상세 안내와 포스터');
     body.append(workshopContent(notice));
     appendWorkshopPosters(body, notice);
-    dialog.append(heading, body, applyLink(notice, '무료특강 신청하기 →', 'admission-apply'), footer);
+    dialog.append(heading, body, applyLink(notice, label, 'admission-apply'), footer);
     dialog.addEventListener('close', () => dialog.remove(), { once: true });
     document.body.append(dialog);
     if (typeof dialog.showModal !== 'function') { dialog.remove(); return; }
@@ -148,14 +149,14 @@
     };
     const sectioned = notice.detail?.startsWith('## ');
     if (!isWorkshop && !sectioned) appendImages();
-    if(notice.status==='notice' && notice.applyUrl) item.append(applyLink(notice,'관련 링크 →','admission-apply'));
+    if(notice.status==='notice' && notice.applyUrl) item.append(applyLink(notice,(notice.linkLabel || '관련 링크')+' →','admission-apply'));
     if (notice.endDate) item.append(element('p', `접수 마감 ${notice.endDate.replaceAll('-', '.')}`));
     if (notice.status === 'open') {
       const topic = /설문/.test(notice.title) ? '설문 참여하기' : /모닝\s*스터디/.test(notice.title) ? '모닝스터디 신청하기' : /설명회/.test(notice.title) ? '설명회 신청하기' : /특강/.test(notice.title) ? (({math:'수학',english:'영어',essay:'논술'})[notice.subject] || (notice.title.match(/수학|영어|논술/)||[''])[0])+'특강 신청하기' : '신청하기';
-      item.append(applyLink(notice, (isWorkshop ? '무료특강 신청하기' : topic)+' →', 'admission-apply'));
+      item.append(applyLink(notice, (notice.linkLabel || (isWorkshop ? '무료특강 신청하기' : topic))+' →', 'admission-apply'));
     }
     if (isWorkshop) appendWorkshopPosters(item, notice);
-    else if (sectioned) appendImages();
+    else if (sectioned) { appendImages(); appendWorkshopPosters(item, notice); }
     return item;
   }
 

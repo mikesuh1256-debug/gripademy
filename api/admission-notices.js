@@ -11,13 +11,13 @@ const publishedForms = [
   { id: '7o3HEr84HprFnalgxF2O', subject: 'all', kind: '설명회', title: '11월 14일 예비중1 학부모 설명회' },
 ];
 
-function workshopPosters(form) {
+function linkedFormPosters(form, formId) {
   return (Array.isArray(form.posterImages) ? form.posterImages : []).flatMap(poster => {
     try {
       const url = new URL(poster.url);
       const path = decodeURIComponent(url.pathname);
       if (url.origin === 'https://firebasestorage.googleapis.com'
-        && path.includes('/o/application-form-posters/' + mathWorkshopId + '/')) return [url.href];
+        && path.includes('/o/application-form-posters/' + formId + '/')) return [url.href];
     } catch { /* Skip invalid image URLs. */ }
     return [];
   }).slice(0, 5);
@@ -43,7 +43,7 @@ async function readNotice(entry, today) {
     detail: form.subtitle,
     endDate: form.endDate,
     status,
-    ...(entry.id === mathWorkshopId ? { workshopPosters: workshopPosters(form) } : {}),
+    formPosters: linkedFormPosters(form, entry.id),
     ...(status === 'open' ? { applyUrl: `${gripHub}/apply/${entry.id}` } : {}),
   };
 }
@@ -69,7 +69,7 @@ module.exports = async (req, res) => {
     const status=linked?(form?.status||'unavailable'):'notice';
     const subject=n.subject==='all' && form?.subject ? form.subject : n.subject;
     return {...n,subject,title:String(n.title||'').replace(/^\[(?:매쓰그립수학|잉그립영어|씨앤에이논술)\]\s*/,''),formId:linked,status,endDate:form?.endDate||'',applyUrl:linked?form?.applyUrl:n.link,
-      ...(linked===mathWorkshopId && form ? {workshopPosters:form.workshopPosters} : {})};
+      ...(form && (linked===mathWorkshopId || String(n.detail||'').startsWith('## ')) ? {formPosters:form.formPosters} : {})};
   }));
   const notices=[...selected,...legacy.filter(f=>f.id!==mathWorkshopId && !selected.some(n=>n.formId===f.id))];
   res.setHeader('Cache-Control', partial ? 'no-store' : 'public, max-age=0, s-maxage=30');
