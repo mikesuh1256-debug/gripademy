@@ -19,12 +19,10 @@
     return link;
   }
 
-  function workshopContent(notice, compact = false) {
+  function workshopContent(notice) {
     const content = element('div', '', 'workshop-content');
     const [schedule, audience, seats, venue] = String(notice.detail || '').split('\n')[0].split(' · ');
-    content.append(element('p', compact
-      ? '“이 상자는 왜 각기둥일까요?” 6학년 첫 학기 도형 단원을 미리 만나고, 답을 자기 말로 설명해 봅니다.'
-      : '“이 상자는 왜 각기둥이라고 할까요?” 이름을 맞히는 건 쉬워도 이유를 설명하려면 도형을 한 번 더 보게 됩니다. 가재울·서대문 초5 학생들과 이 질문으로 6학년 1학기 ‘각기둥과 각뿔’ 단원을 시작합니다.', 'workshop-intro'));
+    content.append(element('p', '“이 상자는 왜 각기둥이라고 할까요?” 이름을 맞히는 건 쉬워도 이유를 설명하려면 도형을 한 번 더 보게 됩니다. 가재울·서대문 초5 학생들과 이 질문으로 6학년 1학기 ‘각기둥과 각뿔’ 단원을 시작합니다.', 'workshop-intro'));
     const info = element('dl', '', 'workshop-facts');
     for (const [label, value] of [['일시', schedule], ['대상', audience], ['정원', seats], ['참가비', '무료'], ['장소', venue]]) {
       if (!value) continue;
@@ -41,18 +39,24 @@
     ]) {
       const step = element('li', '');
       step.append(element('strong', title));
-      if (!compact) step.append(element('span', detail));
+      step.append(element('span', detail));
       steps.append(step);
     }
-    content.append(steps, element('p', compact
-      ? '친구와 함께 참여할 수 있어요. 신청서는 학생별로 제출해 주세요.'
-      : '친구와 함께 참여할 수 있습니다. 학생마다 신청서를 한 장씩 제출해 주세요. 수업이나 신청이 궁금하시면 학원으로 문의해 주세요.', 'workshop-note'));
-    if (!compact) {
-      const contact = element('a', '매쓰그립수학학원 문의 010-5612-5673', 'workshop-contact');
-      contact.href = 'tel:010-5612-5673';
-      content.append(contact);
-    }
+    content.append(steps, element('p', '친구와 함께 참여할 수 있습니다. 학생마다 신청서를 한 장씩 제출해 주세요. 수업이나 신청이 궁금하시면 학원으로 문의해 주세요.', 'workshop-note'));
+    const contact = element('a', '매쓰그립수학학원 문의 010-5612-5673', 'workshop-contact');
+    contact.href = 'tel:010-5612-5673';
+    content.append(contact);
     return content;
+  }
+
+  function appendWorkshopPosters(parent, notice) {
+    for (const src of notice.workshopPosters || []) {
+      const image = element('img', '', 'workshop-poster');
+      image.src = src;
+      image.alt = notice.title + ' 안내 포스터';
+      image.loading = 'lazy';
+      parent.append(image);
+    }
   }
 
   function renderWorkshop(notice) {
@@ -62,6 +66,7 @@
     card.append(element('h3', notice.title), workshopContent(notice));
     const cardLink = applyLink(notice, '무료특강 신청하기 →', 'admission-apply');
     card.append(cardLink);
+    appendWorkshopPosters(card, notice);
     workshopSlot.append(card);
     workshopSlot.hidden = false;
 
@@ -89,8 +94,13 @@
     });
     const footer = element('div', '', 'workshop-actions');
     footer.append(skip, close);
-    dialog.append(heading, workshopContent(notice, true));
-    dialog.append(applyLink(notice, '무료특강 신청하기 →', 'admission-apply'), footer);
+    const body = element('div', '', 'workshop-dialog-body');
+    body.tabIndex = 0;
+    body.setAttribute('role', 'region');
+    body.setAttribute('aria-label', '특강 상세 안내와 포스터');
+    body.append(workshopContent(notice));
+    appendWorkshopPosters(body, notice);
+    dialog.append(heading, body, applyLink(notice, '무료특강 신청하기 →', 'admission-apply'), footer);
     dialog.addEventListener('close', () => dialog.remove(), { once: true });
     document.body.append(dialog);
     if (typeof dialog.showModal !== 'function') { dialog.remove(); return; }
@@ -120,6 +130,7 @@
       const topic = /설문/.test(notice.title) ? '설문 참여하기' : /모닝\s*스터디/.test(notice.title) ? '모닝스터디 신청하기' : /설명회/.test(notice.title) ? '설명회 신청하기' : /특강/.test(notice.title) ? (({math:'수학',english:'영어',essay:'논술'})[notice.subject] || (notice.title.match(/수학|영어|논술/)||[''])[0])+'특강 신청하기' : '신청하기';
       item.append(applyLink(notice, (isWorkshop ? '무료특강 신청하기' : topic)+' →', 'admission-apply'));
     }
+    if (isWorkshop) appendWorkshopPosters(item, notice);
     return item;
   }
 
