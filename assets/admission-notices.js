@@ -28,7 +28,7 @@
       element('span', states[notice.status], `admission-status admission-status--${notice.status}`),
     );
     item.append(header, element('h3', notice.title));
-    if(notice.status==='closed') return item;
+    if(notice.status==='closed') {item.classList.add('admission-ended');item.replaceChildren(element('h3',notice.title),element('span','신청완료','admission-status'));return item}
     if (notice.detail) item.append(element('p', notice.detail, 'admission-notice-detail'));
     for(const src of notice.images||[]){const img=document.createElement('img');img.src=src;img.alt=notice.title+' 첨부 이미지';img.loading='lazy';img.style.maxWidth='100%';item.append(img)}
     if(notice.status==='notice' && notice.applyUrl) item.append(applyLink(notice,'관련 링크 →','admission-apply'));

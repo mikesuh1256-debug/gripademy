@@ -39,6 +39,7 @@
   background: #fff;
 }
 .admission-notice h3 { margin: 8px 0; font-size: 19px; }
+.admission-ended{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:8px 14px}.admission-ended h3{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.admission-ended span{flex:none;font-size:12px}
 .admission-notice p { margin: 8px 0; font-size: 14px; color: #454e5f; overflow-wrap: anywhere; }
 .admission-notice-detail { white-space: pre-line; }
 .admission-notice-meta { display: flex; gap: 8px; align-items: center; justify-content: space-between; font-size: 13px; }

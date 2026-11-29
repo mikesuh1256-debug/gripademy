@@ -53,7 +53,8 @@ module.exports = async (req, res) => {
       try{form=await readNotice({id:linked,subject:n.subject},today)}catch{partial=true}
     }
     const status=linked?(form?.status||'unavailable'):'notice';
-    return {...n,formId:linked,status,endDate:form?.endDate||'',applyUrl:linked?form?.applyUrl:n.link};
+    const subject=n.subject==='all' && form?.subject ? form.subject : n.subject;
+    return {...n,subject,title:String(n.title||'').replace(/^\[(?:매쓰그립수학|잉그립영어|씨앤에이논술)\]\s*/,''),formId:linked,status,endDate:form?.endDate||'',applyUrl:linked?form?.applyUrl:n.link};
   }));
   const notices=[...selected,...legacy.filter(f=>!selected.some(n=>n.formId===f.id))];
   res.setHeader('Cache-Control', partial ? 'no-store' : 'public, max-age=0, s-maxage=30');
