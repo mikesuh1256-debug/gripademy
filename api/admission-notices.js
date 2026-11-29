@@ -4,7 +4,7 @@ const mathWorkshopId = 'khpaFqjS5ln4vFnp3TrX';
 // Only forms selected for public homepage promotion belong in this list.
 // Order determines which open form is highlighted for each subject.
 const publishedForms = [
-  { id: mathWorkshopId, subject: 'math', kind: '특강', title: '예비초6 수학 무료특강', lastDay: '2026-12-12' },
+  { id: mathWorkshopId, subject: 'math', kind: '특강', title: '예비초6 수학 무료특강' },
   { id: 'hZJzRns7Mnx9c91zUSLu', subject: 'math', kind: '특강', title: '2027 겨울방학 수학특강' },
   { id: 'CHV6u0m3S5GLYwn6TU2p', subject: 'english', kind: '특강', title: '겨울방학 영어특강' },
   { id: 'VxdHorIvti1Qd895PO3w', subject: 'all', kind: '특강', title: '겨울방학 모닝스터디' },
@@ -68,8 +68,10 @@ module.exports = async (req, res) => {
     }
     const status=linked?(form?.status||'unavailable'):'notice';
     const subject=n.subject==='all' && form?.subject ? form.subject : n.subject;
-    return {...n,subject,title:String(n.title||'').replace(/^\[(?:매쓰그립수학|잉그립영어|씨앤에이논술)\]\s*/,''),formId:linked,status,endDate:form?.endDate||'',applyUrl:linked?form?.applyUrl:n.link,
-      ...(form && (linked===mathWorkshopId || String(n.detail||'').startsWith('## ')) ? {formPosters:form.formPosters} : {})};
+    const sectioned = String(n.detail || '').startsWith('## ');
+    const title = String(n.title || '');
+    return {...n,subject,title:sectioned ? title : title.replace(/^\[(?:매쓰그립수학|잉그립영어|씨앤에이논술)\]\s*/,''),formId:linked,status,endDate:form?.endDate||'',applyUrl:linked?form?.applyUrl:n.link,
+      ...(form && (linked===mathWorkshopId || sectioned) ? {formPosters:form.formPosters} : {})};
   }));
   const notices=[...selected,...legacy.filter(f=>f.id!==mathWorkshopId && !selected.some(n=>n.formId===f.id))];
   res.setHeader('Cache-Control', partial ? 'no-store' : 'public, max-age=0, s-maxage=30');

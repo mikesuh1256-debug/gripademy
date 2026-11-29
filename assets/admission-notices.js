@@ -32,35 +32,7 @@
   }
 
   function workshopContent(notice) {
-    const shared = sectionedNotice(notice.detail);
-    if (shared) return shared;
-    const content = element('div', '', 'workshop-content');
-    const [schedule, audience, seats, venue] = String(notice.detail || '').split('\n')[0].split(' · ');
-    content.append(element('p', '“이 상자는 왜 각기둥이라고 할까요?” 이름을 맞히는 건 쉬워도 이유를 설명하려면 도형을 한 번 더 보게 됩니다. 가재울·서대문 초5 학생들과 이 질문으로 6학년 1학기 ‘각기둥과 각뿔’ 단원을 시작합니다.', 'workshop-intro'));
-    const info = element('dl', '', 'workshop-facts');
-    for (const [label, value] of [['일시', schedule], ['대상', audience], ['정원', seats], ['참가비', '무료'], ['장소', venue]]) {
-      if (!value) continue;
-      const fact = element('div', '', 'workshop-fact');
-      fact.append(element('dt', label), element('dd', value));
-      info.append(fact);
-    }
-    content.append(info);
-    const steps = element('ol', '', 'workshop-steps');
-    for (const [title, detail] of [
-      ['개념과 공식 정리', '각기둥과 각뿔이 어떻게 다른지 살펴보고 핵심 개념과 공식을 정리합니다.'],
-      ['서술형 풀이', '답과 함께 왜 그렇게 풀었는지 자기 말로 설명해 봅니다.'],
-      ['개인별 진단 테스트', '수업에서 다룬 내용을 바탕으로 아이가 이해한 부분과 더 연습할 부분을 확인합니다.'],
-    ]) {
-      const step = element('li', '');
-      step.append(element('strong', title));
-      step.append(element('span', detail));
-      steps.append(step);
-    }
-    content.append(steps, element('p', '친구와 함께 참여할 수 있습니다. 학생마다 신청서를 한 장씩 제출해 주세요. 수업이나 신청이 궁금하시면 학원으로 문의해 주세요.', 'workshop-note'));
-    const contact = element('a', '매쓰그립수학학원 문의 010-5612-5673', 'workshop-contact');
-    contact.href = 'tel:010-5612-5673';
-    content.append(contact);
-    return content;
+    return sectionedNotice(notice.detail) || element('p', notice.detail || '', 'admission-notice-detail');
   }
 
   function appendWorkshopPosters(parent, notice) {
