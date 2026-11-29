@@ -22,8 +22,8 @@
   gtag('js', new Date());
   gtag('config', 'G-V08TZZS1C8');
 </script>
-<link rel="stylesheet" href="/assets/admission-notices.css">
-<script src="/assets/admission-notices.js" defer></script>
+<link rel="stylesheet" href="/assets/admission-notices.css?v=20261129">
+<script src="/assets/admission-notices.js?v=20261129" defer></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
 html{scroll-behavior:smooth;}
@@ -506,6 +506,7 @@ footer{background:#111;padding:0;}
         <span class="card-btn card-btn-math">자세히 보기 →</span>
       </div>
     </a>
+    <div data-math-workshop hidden></div>
     <div data-admission-highlight="math" hidden></div>
     </div>
     <div class="program-with-notice">
@@ -928,7 +929,7 @@ function sendChat() {
 let exitShown = false;
 
 function showExit() {
-  if (exitShown || sessionStorage.getItem('exitShown')) return;
+  if (exitShown || sessionStorage.getItem('exitShown') || document.querySelector('.workshop-dialog[open]')) return;
   exitShown = true;
   sessionStorage.setItem('exitShown', '1');
   document.getElementById('exitOverlay').classList.add('show');

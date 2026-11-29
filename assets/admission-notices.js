@@ -3,6 +3,8 @@
   const list = document.querySelector('[data-admission-list]');
   const mainNews = document.querySelector('[data-main-news]');
   const message = document.querySelector('[data-admission-message]');
+  const workshopSlot = document.querySelector('[data-math-workshop]');
+  const workshopId = 'khpaFqjS5ln4vFnp3TrX';
 
   function element(tag, content, className) {
     const node = document.createElement(tag);
@@ -15,6 +17,53 @@
     const link = element('a', label, className);
     link.href = notice.applyUrl;
     return link;
+  }
+
+  function renderWorkshop(notice) {
+    const url = new URL(notice.applyUrl);
+    if (url.origin !== 'https://staff.megrip.com' || url.pathname !== '/apply/' + workshopId) return;
+
+    const card = element('article', '', 'workshop-card');
+    const facts = String(notice.detail || '').split('\n');
+    card.append(element('h3', notice.title));
+    if (notice.detail) card.append(element('p', notice.detail, 'admission-notice-detail'));
+    const cardLink = applyLink(notice, '무료특강 신청하기 →', 'admission-apply');
+    card.append(cardLink);
+    workshopSlot.append(card);
+    workshopSlot.hidden = false;
+
+    const dayKey = 'grip-workshop-day-' + workshopId;
+    const visitKey = 'grip-workshop-visit-' + workshopId;
+    const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Seoul' }).format(new Date());
+    try {
+      if (localStorage.getItem(dayKey) === today || sessionStorage.getItem(visitKey)) return;
+    } catch { /* Storage may be unavailable in some browsers. */ }
+    if (document.querySelector('#exitOverlay.show, dialog[open]')) return;
+
+    const dialog = element('dialog', '', 'workshop-dialog');
+    dialog.setAttribute('aria-labelledby', 'workshop-dialog-title');
+    const heading = element('h2', notice.title);
+    heading.id = 'workshop-dialog-title';
+    const close = element('button', '닫기', 'workshop-close');
+    close.type = 'button';
+    close.autofocus = true;
+    close.addEventListener('click', () => dialog.close());
+    const skip = element('button', '오늘 하루 보지 않기', 'workshop-close');
+    skip.type = 'button';
+    skip.addEventListener('click', () => {
+      try { localStorage.setItem(dayKey, today); } catch { /* Closing still works. */ }
+      dialog.close();
+    });
+    const footer = element('div', '', 'workshop-actions');
+    footer.append(skip, close);
+    dialog.append(heading);
+    if (facts[0]) dialog.append(element('p', facts[0]));
+    dialog.append(applyLink(notice, '무료특강 신청하기 →', 'admission-apply'), footer);
+    dialog.addEventListener('close', () => dialog.remove(), { once: true });
+    document.body.append(dialog);
+    if (typeof dialog.showModal !== 'function') { dialog.remove(); return; }
+    dialog.showModal();
+    try { sessionStorage.setItem(visitKey, '1'); } catch { /* The card remains available. */ }
   }
 
   function renderNotice(notice) {
@@ -46,6 +95,8 @@
       if (!response.ok) throw new Error('Notice feed unavailable');
       const { notices, partial } = await response.json();
       const open = notices.filter(notice => notice.status === 'open');
+      const workshop = open.find(notice => (notice.formId || notice.id) === workshopId && notice.applyUrl);
+      if (workshopSlot && workshop) renderWorkshop(workshop);
       if(mainNews){
         for(const n of notices.filter(n=>n.featured && ['open','upcoming','notice'].includes(n.status)).slice(0,2)){
           const a=element('a','','news-row');a.href='/notices.html#notice-'+encodeURIComponent(n.id);
@@ -54,7 +105,7 @@
         }
       }
       for (const slot of highlights) {
-        const notice = open.find(item => item.subject === slot.dataset.admissionHighlight)
+        const notice = open.find(item => item.subject === slot.dataset.admissionHighlight && (!workshopSlot || item !== workshop))
           || open.find(item => item.subject === 'all' && item.kind === '설명회');
         if (!notice) continue;
         slot.append(applyLink(notice, `${notice.title} 신청하기 →`, 'admission-highlight'));
@@ -80,5 +131,5 @@
     }
   }
 
-  if (highlights.length || list) load();
+  if (highlights.length || list || workshopSlot) load();
 })();

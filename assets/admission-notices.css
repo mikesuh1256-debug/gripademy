@@ -57,6 +57,38 @@
   font-size: 14px;
 }
 
+.workshop-card, .workshop-dialog {
+  color: #192449;
+  background: #f1f8fa;
+  border: 1px solid #b9dce3;
+  border-radius: 16px;
+  padding: 20px;
+}
+.workshop-card { margin-top: 12px; }
+.workshop-card h3, .workshop-dialog h2 { margin: 0 0 8px; }
+.workshop-card p, .workshop-dialog p { margin: 0 0 12px; line-height: 1.65; }
+.workshop-dialog {
+  width: min(460px, calc(100% - 28px));
+  max-height: calc(100% - 28px);
+  box-sizing: border-box;
+  overflow: auto;
+  box-shadow: 0 18px 60px #14204440;
+}
+.workshop-dialog::backdrop { background: #0e173c80; }
+.workshop-dialog h2 { font-size: clamp(22px, 5vw, 30px); line-height: 1.25; }
+.workshop-dialog .admission-apply { display: block; text-align: center; padding: 12px; }
+.workshop-actions { display: flex; justify-content: space-between; gap: 8px; margin-top: 14px; }
+.workshop-close {
+  min-height: 42px;
+  padding: 6px 12px;
+  border: 1px solid #b9d0da;
+  border-radius: 8px;
+  background: white;
+  color: #192449;
+  font: inherit;
+  cursor: pointer;
+}
+
 @media (min-width: 769px) and (max-width: 1024px) {
   .nav-menu:has(.nav-notices) { gap: 14px; }
 }
