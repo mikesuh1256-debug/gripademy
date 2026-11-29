@@ -36,7 +36,7 @@
     const visitKey = 'grip-workshop-visit-' + workshopId;
     const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Seoul' }).format(new Date());
     try {
-      if (localStorage.getItem(dayKey) === today || sessionStorage.getItem(visitKey)) return;
+      if (localStorage.getItem(dayKey) === today || sessionStorage.getItem(visitKey) === today) return;
     } catch { /* Storage may be unavailable in some browsers. */ }
     if (document.querySelector('#exitOverlay.show, dialog[open]')) return;
 
@@ -63,7 +63,7 @@
     document.body.append(dialog);
     if (typeof dialog.showModal !== 'function') { dialog.remove(); return; }
     dialog.showModal();
-    try { sessionStorage.setItem(visitKey, '1'); } catch { /* The card remains available. */ }
+    try { sessionStorage.setItem(visitKey, today); } catch { /* The card remains available. */ }
   }
 
   function renderNotice(notice) {
