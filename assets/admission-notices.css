@@ -86,6 +86,9 @@
 .sectioned-notice { display: grid; gap: 14px; margin: 10px 0; }
 .sectioned-notice h4 { color: #192449; margin: 0 0 5px; font-size: 15px; }
 .sectioned-notice p { margin: 0; color: #3a4266; font-size: 14px; line-height: 1.6; overflow-wrap: anywhere; }
+.sectioned-notice-facts { display: grid; grid-template-columns: 4.5em minmax(0, 1fr); gap: 4px 10px; margin: 0; color: #3a4266; font-size: 14px; line-height: 1.6; }
+.sectioned-notice-facts dt { font-weight: 800; }
+.sectioned-notice-facts dd { margin: 0; overflow-wrap: anywhere; }
 .workshop-facts {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

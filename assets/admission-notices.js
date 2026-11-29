@@ -25,7 +25,16 @@
     for (const section of detail.slice(3).split(/\n## /)) {
       const [title, ...lines] = section.split('\n');
       const group = element('section', '');
-      group.append(element('h4', title), element('p', lines.join('\n').trim(), 'admission-notice-detail'));
+      const text = lines.join('\n').trim();
+      const facts = text.split('\n').map(line => line.split('　'));
+      group.append(element('h4', title));
+      if (title === '참여 안내' && facts.length && facts.every(([label, value, extra]) => label && value && extra === undefined)) {
+        const table = element('dl', '', 'sectioned-notice-facts');
+        for (const [label, value] of facts) table.append(element('dt', label), element('dd', value));
+        group.append(table);
+      } else {
+        group.append(element('p', text, 'admission-notice-detail'));
+      }
       content.append(group);
     }
     return content;
