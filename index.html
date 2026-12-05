@@ -30,6 +30,15 @@
 html{scroll-behavior:smooth;}
 body{font-family:'Noto Sans KR',sans-serif;background:#f7f8fa;color:#1a1a1a;overflow-x:hidden;}
 
+
+/* Official blog links */
+.home-program .home-program-blog{display:flex;align-items:center;min-height:44px;margin-top:8px;padding:8px 12px;border:1px solid #dce5f6;border-radius:10px;background:#fff;color:#1e2a6d;font-size:clamp(12px,3.4vw,14px);font-weight:700;text-decoration:none;}
+.home-program .home-program-blog--english{border-color:#d5e7db;color:#00391e;}
+.home-blog-links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:16px auto;}
+.home-bottom .home-blog-links a{display:inline-flex;align-items:center;min-height:44px;padding:8px 12px;margin:0;border:1px solid #7b8aa7;border-radius:9px;text-decoration:none;font-weight:700;}
+.home-program .home-program-blog:hover,.home-bottom .home-blog-links a:hover{text-decoration:underline;}
+.home-program .home-program-blog:focus-visible,.home-bottom .home-blog-links a:focus-visible{outline:2px solid currentColor;outline-offset:3px;}
+
 /* DIRECTOR */
 .director{background:#1e2a6d;padding:80px 40px;}
 .director-inner{max-width:960px;margin:0 auto;display:grid;grid-template-columns:280px 1fr;gap:64px;align-items:center;}
@@ -138,6 +147,7 @@ body{font-family:'Noto Sans KR',sans-serif;background:#f7f8fa;color:#1a1a1a;over
           <p>레벨별 심화 · 1:1 맞춤 진도</p>
           <b>프로그램 보기 →</b>
         </a>
+        <a class="home-program-blog" href="https://blog.naver.com/mikesuh7" target="_blank" rel="noopener noreferrer">매쓰그립 수학 블로그</a>
         <div data-admission-highlight="math" hidden></div>
       </div>
       <div class="home-program">
@@ -147,6 +157,7 @@ body{font-family:'Noto Sans KR',sans-serif;background:#f7f8fa;color:#1a1a1a;over
           <p>초등 기초 · 중등 내신</p>
           <b>프로그램 보기 →</b>
         </a>
+        <a class="home-program-blog home-program-blog--english" href="https://blog.naver.com/engrip" target="_blank" rel="noopener noreferrer">잉그립 영어 블로그</a>
         <div data-admission-highlight="english" hidden></div>
       </div>
     </div>
@@ -300,6 +311,11 @@ body{font-family:'Noto Sans KR',sans-serif;background:#f7f8fa;color:#1a1a1a;over
   <address>서울 서대문구 가재울미래로 17, 6·7층</address>
   <a href="tel:02-3152-5678">02-3152-5678</a>
   <a href="https://talk.naver.com/W5XRAC">네이버톡</a>
+  <div class="home-blog-links" role="group" aria-label="공식 블로그">
+    <a href="https://blog.naver.com/mikesuh7" target="_blank" rel="noopener noreferrer">수학 블로그</a>
+    <a href="https://blog.naver.com/engrip" target="_blank" rel="noopener noreferrer">영어 블로그</a>
+    <a href="https://blog.naver.com/readngrow1" target="_blank" rel="noopener noreferrer">씨앤에이 블로그</a>
+  </div>
   <p class="home-footer-meta">대표자 서명은 · 사업자등록번호 652-91-01389</p>
 </footer>
 
