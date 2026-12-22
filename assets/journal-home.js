@@ -19,7 +19,7 @@
   function dateNumber(x){const n=typeof x==='number'?x:Date.parse(x||'');return Number.isFinite(n)?n:0;}
   function dateLabel(x){const n=dateNumber(x);if(!n)return '';return new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',month:'2-digit',day:'2-digit'}).format(n);}
   function safeUrl(raw){try{const u=new URL(raw,location.origin);if(u.origin===location.origin&&u.pathname==='/notices.html')return u.href;const h=u.hostname;return u.protocol==='https:'&&['blog.naver.com','m.blog.naver.com','www.youtube.com','youtube.com','youtu.be','www.instagram.com','instagram.com','naver.me'].includes(h)?u.href:null;}catch{return null;}}
-  function safeImage(raw){try{const u=new URL(raw,location.origin);if(u.origin===location.origin&&u.pathname.startsWith('/assets/images/'))return u.href;return u.protocol==='https:'&&['i.ytimg.com','firebasestorage.googleapis.com'].includes(u.hostname)?u.href:null;}catch{return null;}}
+  function safeImage(raw){try{const u=new URL(raw,location.origin);if(u.origin===location.origin&&u.pathname.startsWith('/assets/images/'))return u.href;return u.protocol==='https:'&&['i.ytimg.com','firebasestorage.googleapis.com','blogthumb.pstatic.net'].includes(u.hostname)?u.href:null;}catch{return null;}}
   function noticeImage(n){const vals=[...(Array.isArray(n.formPosters)?n.formPosters:[]),...(Array.isArray(n.images)?n.images:[])];for(const v of vals){const u=safeImage(typeof v==='string'?v:v?.url||v?.src);if(u)return u;}return null;}
   function noticeItems(data){
     const arr=Array.isArray(data?.notices)?data.notices:[];
@@ -34,6 +34,11 @@
   function getList(){
     const notices=loadedNotices.slice().sort(noticeSort), content=mergeContent();
     if(selected==='notice')return notices;
+    if(selected==='sns'){
+      const social=content.filter(x=>x.kind==='sns'||x.platform==='YouTube');
+      const first=[social.find(x=>x.platform==='YouTube'),social.find(x=>x.platform==='Instagram'),social.find(x=>x.platform==='네이버 클립')].filter(Boolean);
+      return [...first,...social.filter(x=>!first.some(y=>sameUrl(x,y)))];
+    }
     if(selected!=='all')return content.filter(x=>x.kind===selected);
     // One editorial lead, then a real current notice and a balanced mix.
     const result=[], keep=x=>{if(x&&!result.some(p=>sameUrl(p,x)))result.push(x);};
@@ -70,6 +75,7 @@
     if(!all.length){const e=node('div',null,'empty');e.append(node('h2',fallbackTitles[selected]+'을 확인하세요.'),node('p',selected==='notice'?'공지 목록에서 최신 공개 상태를 확인할 수 있습니다.':'공식 채널에서 공개된 게시물 원문을 확인할 수 있습니다.'));const l=node('a',selected==='notice'?'공지사항 전체 보기':'공식 채널 보기','btn');l.href=selected==='notice'?'/notices.html':'/channels.html';e.append(l);grid.append(e);}
     else{grid.append(makeFeature(all[0]));const side=node('div',null,'feed-side'+(expanded?' expanded':''));all.slice(1,visible).forEach(i=>side.append(makeStory(i)));grid.append(side);}
     const button=$('#show-more');button.hidden=all.length<=1||(expanded&&visible>=all.length);button.textContent=expanded?'소식 더 보기':'그립 소식 더 보기';
+    const profiles=$('.profile-links');if(profiles)profiles.hidden=selected!=='sns';
     const msg=[];if(loading)msg.push('최신 공개 소식 불러오는 중');else{if(!noticeOk||noticePartial)msg.push('공지 일부를 불러오지 못했습니다. 공지사항 원문에서 확인하세요.');if(!journalOk||journalPartial)msg.push('일부 채널을 불러오지 못해 기존 공개 링크를 표시합니다.');}
     if(selected==='sns')msg.push('인스타그램은 확인된 공개 게시물과 공식 프로필로 연결합니다.');
     $('#feed-status').textContent=msg.join(' · ');
@@ -77,7 +83,7 @@
   }
   tabs.forEach(t=>t.addEventListener('click',()=>{selected=t.dataset.kind;visible=5;expanded=false;display();}));
   $('#feed-tabs').addEventListener('keydown',e=>{if(!['ArrowRight','ArrowLeft','Home','End'].includes(e.key))return;e.preventDefault();let n=tabs.findIndex(t=>t.dataset.kind===selected);n=e.key==='Home'?0:e.key==='End'?tabs.length-1:(n+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;tabs[n].click();tabs[n].focus();});
-  $('#show-more').addEventListener('click',()=>{if(!expanded){expanded=true;}else{visible+=6;}display();});
+  $('#show-more').addEventListener('click',()=>{expanded=true;visible+=6;display();});
   const menu=$('#menu-toggle'), nav=$('#primary-nav');
   menu.addEventListener('click',()=>{const isOpen=menu.getAttribute('aria-expanded')==='true';menu.setAttribute('aria-expanded',String(!isOpen));nav.classList.toggle('open',!isOpen);});
   nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');}));

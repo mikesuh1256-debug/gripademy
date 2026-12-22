@@ -39,8 +39,17 @@ function blogLink(raw, account) {
     return 'https://blog.naver.com/' + account + '/' + id;
   } catch { return null; }
 }
+function publicBlogImage(block) {
+  const desc=field(block,'description');
+  const tags=desc.match(/<img\b[^>]*>/gi)||[];
+  for(const tag of tags.slice(0,12)){
+    const m=tag.match(/\bsrc\s*=\s*["']([^"']+)["']/i);if(!m)continue;
+    try{const u=new URL(decode(m[1]));if(u.protocol==='https:'&&u.hostname==='blogthumb.pstatic.net'&&!u.username&&!u.password)return u.href;}catch{}
+  }
+  return null;
+}
 function classify(title) {
-  if (/발표대회|수업\s*현장|특강\s*후기|보카킹|시상식|그립장터/.test(title)) return 'class';
+  if (/발표대회|수업\s*현장|열공\s*현장|특강\s*후기|보카킹|시상식|그립장터/.test(title)) return 'class';
   return 'column';
 }
 function parse(xml, source) {
@@ -53,11 +62,11 @@ function parse(xml, source) {
     if (source.type === 'blog') {
       const url = blogLink(field(b,'link'),source.account);
       if (!url) continue;
-      out.push({title,date,url,subject:source.subject,kind:classify(title),platform:'네이버 블로그'});
+      out.push({title,date,url,subject:source.subject,kind:classify(title),platform:'네이버 블로그',image:publicBlogImage(b)});
     } else {
       const id = field(b,'yt:videoId');
       if (!/^[A-Za-z0-9_-]{11}$/.test(id)) continue;
-      out.push({title,date,url:'https://www.youtube.com/watch?v='+id,subject:'all',kind:'sns',platform:'YouTube',image:'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg'});
+      out.push({title,date,url:'https://www.youtube.com/watch?v='+id,subject:'all',kind:classify(title)==='class'?'class':'sns',platform:'YouTube',image:'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg'});
     }
   }
   return out;
