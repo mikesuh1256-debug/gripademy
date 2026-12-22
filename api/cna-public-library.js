@@ -1,0 +1,26 @@
+// Public CNA headquarters reading catalog. Requests use fixed public HTTPS endpoints with narrow validated params.
+const origin='https://rainbownonsul.net',levels=['elementary','middle'],noticeIds=new Set(['1096','591','1101']);
+const guards={elementary:new Set(['초1','초2','초3','초4','초5','초5-3%','초6','초6-3%']),middle:new Set(['중1','중2','중3'])};
+function decode(s){return String(s||'').replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#39;|&apos;/g,"'").replace(/&nbsp;/g,' ').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&#(\d+);/g,(_,n)=>{const x=+n;return x>0&&x<=0x10ffff&&!(x>=0xd800&&x<=0xdfff)?String.fromCodePoint(x):''})}
+function plain(s,limit=200){return decode(String(s||'').replace(/<!--[\s\S]*?-->/g,'').replace(/<br\s*\/?>/gi,'\n').replace(/<\/p>/gi,'\n').replace(/<[^>]+>/g,'')).replace(/[ \t]+/g,' ').replace(/\n{3,}/g,'\n\n').trim().slice(0,limit)}
+function attr(tag,key){return decode(tag.match(new RegExp('(?:^|\\s)'+key+'\\s*=\\s*["\\\']([^"\\\']+)["\\\']','i'))?.[1]||'')}
+function asset(raw){try{const u=new URL(raw,origin);if(u.protocol!=='https:'||u.username||u.password)return null;if(u.hostname==='storage.googleapis.com'&&u.pathname.startsWith('/cna-storage/'))return u.href;if(u.origin===origin&&(/^\/editor\/image\/\d+$/.test(u.pathname)||/^\/(?:images|uploads|static|assets)\/[A-Za-z0-9/_%.-]+\.(?:jpg|jpeg|png|webp)$/i.test(u.pathname)))return u.href}catch{}return null}
+async function get(path){let r=await fetch(origin+path,{redirect:'error',signal:AbortSignal.timeout(10000),headers:{'User-Agent':'GripAcademy public reading archive/1.0','Accept':'text/html'}});if(!r.ok)throw Error('HQ unavailable');if(Number(r.headers.get('content-length'))>4000000)throw Error();let s=await r.text();if(s.length>4000000)throw Error();return s.match(/<main\b[^>]*>[\s\S]*?<\/main>/i)?.[0]||''}
+function pics(s){const arr=[];for(const t of s.match(/<img\b[^>]*>/gi)||[]){const u=asset(attr(t,'src'));if(u&&!arr.includes(u))arr.push(u);if(arr.length>=30)break}return arr}
+function files(s){const arr=[];for(const m of s.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)){let u=asset(attr(m[1],'href'));if(u&&/\.(?:pdf|zip|docx?|hwp|hwpx)(?:\?|$)/i.test(u)&&!arr.some(a=>a.url===u))arr.push({url:u,name:plain(m[2],180)||'자료 열기'});if(arr.length>=20)break}return arr}
+module.exports=async(req,res)=>{
+ if(req.method!=='GET'){res.setHeader('Allow','GET');return res.status(405).json({ok:false})}
+ res.setHeader('Cache-Control','public, max-age=600, s-maxage=3600, stale-while-revalidate=86400');
+ try{
+  const q=req.query||{},kind=String(q.kind||'books'),level=String(q.level||'elementary'),id=String(q.id||''),grade=String(q.grade||''),page=Number(q.page||0);
+  if(kind==='textbooks'){let html=await get('/about/book');return res.status(200).json({ok:true,images:pics(html)})}
+  if(kind==='education'){if(!noticeIds.has(id))return res.status(400).json({ok:false});let html=await get('/cna-news/notice/'+id);return res.status(200).json({ok:true,images:pics(html),attachments:files(html)})}
+  if(!levels.includes(level))return res.status(400).json({ok:false});
+  if(kind==='detail'){if(!/^\d{1,6}$/.test(id))return res.status(400).json({ok:false});const html=await get('/'+level+'/choice-book/'+id),title=plain(html.match(/<h4\b[^>]*>([\s\S]*?)<\/h4>/i)?.[1]),details=[...html.matchAll(/<dt\b[^>]*>([\s\S]*?)<\/dt>\s*<dd\b[^>]*>([\s\S]*?)<\/dd>/gi)].map(m=>({label:plain(m[1],30),value:plain(m[2],120)})),description=plain(html.match(/<div\b[^>]*class="[^"]*leading-relaxed[^"]*"[^>]*>([\s\S]*?)<\/div>/i)?.[1],6000);if(!title)throw Error();return res.status(200).json({ok:true,title,details,description,cover:pics(html)[0]||null})}
+  if(kind!=='books'||(grade&&!guards[level].has(grade))||!Number.isInteger(page)||page<0||page>150)return res.status(400).json({ok:false});
+  const query=new URLSearchParams({page:String(page)});if(grade)query.set('grade',grade);const html=await get('/'+level+'/choice-book?'+query.toString()),items=[];
+  for(const m of html.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)){const href=attr(m[1],'href');let u;try{u=new URL(href,origin)}catch{continue}if(u.origin!==origin)continue;const match=u.pathname.match(new RegExp('^/'+level+'/choice-book/(\\d+)$'));if(!match)continue;let body=m[2],img=body.match(/<img\b[^>]*>/i)?.[0]||'',title=plain(attr(img,'alt')||body.match(/<span\b[^>]*>([\s\S]*?)<\/span>/i)?.[1]),when=plain(body.match(/<em\b[^>]*>([\s\S]*?)<\/em>/i)?.[1],80),cover=asset(attr(img,'src'));if(title&&cover&&!items.some(x=>x.id===match[1]))items.push({id:match[1],title,when,cover});if(items.length>=20)break}
+  let last=page;for(const m of html.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)){try{const u=new URL(attr(m[1],'href'),origin);if(u.origin===origin&&u.pathname==='/'+level+'/choice-book'&&u.searchParams.has('page')){const n=Number(u.searchParams.get('page'));if(Number.isInteger(n)&&n<=150)last=Math.max(last,n)}}catch{}}
+  return res.status(200).json({ok:true,items,page,last});
+ }catch{res.setHeader('Cache-Control','no-store');return res.status(502).json({ok:false,error:'본사 공개 자료 접속이 지연되고 있습니다.'})}
+};
