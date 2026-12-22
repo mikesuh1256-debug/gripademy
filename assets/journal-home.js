@@ -61,12 +61,12 @@
     box.append(img);return box;
   }
   function makeFeature(item){
-    const a=buildLink(item,'feature');a.append(imageBox(item,true));const body=node('div',null,'feature-body');
+    const a=buildLink(item,'feature');a.dataset.subject=item.subject;a.append(imageBox(item,true));const body=node('div',null,'feature-body');
     const meta=node('div',null,'feature-meta');meta.append(node('span',kinds[item.kind],'badge'),node('span',detailLabel(item)));body.append(meta,node('h2',item.title));
     body.append(node('p',item.status?'현재 공개된 신청·안내 내용을 확인하세요.':item.platform+'에서 원문을 확인할 수 있습니다.'),node('span','원문 보기','feature-link'));a.append(body);return a;
   }
   function makeStory(item){
-    const a=buildLink(item,'story');a.append(imageBox(item,false));
+    const a=buildLink(item,'story');a.dataset.subject=item.subject;a.append(imageBox(item,false));
     const body=node('div',null,'story-body');body.append(node('div',kinds[item.kind]+' · '+detailLabel(item),'story-meta'),node('h3',item.title),node('p',item.status||'원문 보기','source'));a.append(body);return a;
   }
   function display(){
