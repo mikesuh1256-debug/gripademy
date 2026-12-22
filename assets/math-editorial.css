@@ -81,3 +81,7 @@
 .mg-editorial .mg-hero .hero-video-foot .hero-video-apply{background:var(--mg-aqua);color:#13204b;font-weight:800}
 @media(max-width:820px){.mg-editorial .mg-lgo{width:145px}.mg-editorial .mg-lgo img{width:145px;height:40px}.mg-editorial .mg-navlinks{gap:13px;justify-content:space-between;padding:8px 0 10px}.mg-editorial .mg-navlinks a{font-size:12px;flex-shrink:0}.mg-editorial .mg-hero .hero-video-foot .hero-video-apply{display:none}.mg-editorial .mg-hero .hero-video-foot p{margin:0}.mg-editorial .chatbot-btn{display:none}.mg-editorial .hero-video-foot{padding-bottom:4px}}
 @media(max-width:375px){.mg-editorial .mg-lgo{width:133px}.mg-editorial .mg-lgo img{width:133px;height:37px}.mg-editorial .mg-navlinks{gap:9px}.mg-editorial .mg-navlinks a{font-size:11px}}
+
+/* Preserve the homepage’s 오답노트 direct link on the visible correction evidence card. */
+.mg-editorial #evidence{scroll-margin-top:102px}
+@media(max-width:820px){.mg-editorial #evidence{scroll-margin-top:116px}}
