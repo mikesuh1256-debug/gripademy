@@ -96,5 +96,10 @@
 .mg-editorial #director,.mg-editorial #classroom{scroll-margin-top:102px}
 .mg-editorial #blank{scroll-margin-top:102px}
 .mg-editorial .mg-hero .hero-video-heading span{color:#ffd0ac}
-.mg-editorial .mg-hero .hero-video-end-action-primary,.mg-editorial .mg-hero .hero-video-end-link{color:#172319}
+.mg-editorial .mg-hero .hero-video-end-action-primary{color:#172319}
 @media(max-width:820px){.mg-three{grid-template-columns:1fr;gap:14px}.mg-three .mg-picture img{height:clamp(175px,47vw,270px)}.mg-editorial #director,.mg-editorial #classroom,.mg-editorial #blank{scroll-margin-top:116px}}
+
+/* Keep the longer Korean slogan on exactly two balanced lines, including ultrawide desktop. */
+@media(min-width:821px){.mg-editorial .mg-hero h1{font-size:clamp(35px,4vw,62px);word-break:keep-all;letter-spacing:-.065em}.mg-editorial .mg-hero h1 .mg-slogan-tail{color:#fff;white-space:nowrap}}
+
+.mg-editorial .mg-hero h1 .mg-slogan-tail{color:#fff}
