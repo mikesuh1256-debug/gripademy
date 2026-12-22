@@ -12,13 +12,13 @@ module.exports=async(req,res)=>{
  if(req.method!=='GET'){res.setHeader('Allow','GET');return res.status(405).json({ok:false})}
  res.setHeader('Cache-Control','public, max-age=600, s-maxage=3600, stale-while-revalidate=86400');
  try{
-  const q=req.query||{},kind=String(q.kind||'books'),level=String(q.level||'elementary'),id=String(q.id||''),grade=String(q.grade||''),page=Number(q.page||0);
+  const q=req.query||{},kind=String(q.kind||'books'),level=String(q.level||'elementary'),id=String(q.id||''),grade=String(q.grade||''),keyword=String(q.keyword||'').trim(),page=Number(q.page||0);
   if(kind==='textbooks'){let html=await get('/about/book');return res.status(200).json({ok:true,images:pics(html)})}
   if(kind==='education'){if(!noticeIds.has(id))return res.status(400).json({ok:false});let html=await get('/cna-news/notice/'+id);return res.status(200).json({ok:true,images:pics(html),attachments:files(html)})}
   if(!levels.includes(level))return res.status(400).json({ok:false});
   if(kind==='detail'){if(!/^\d{1,6}$/.test(id))return res.status(400).json({ok:false});const html=await get('/'+level+'/choice-book/'+id),title=plain(html.match(/<h4\b[^>]*>([\s\S]*?)<\/h4>/i)?.[1]),details=[...html.matchAll(/<dt\b[^>]*>([\s\S]*?)<\/dt>\s*<dd\b[^>]*>([\s\S]*?)<\/dd>/gi)].map(m=>({label:plain(m[1],30),value:plain(m[2],120)})),description=plain(html.match(/<div\b[^>]*class="[^"]*leading-relaxed[^"]*"[^>]*>([\s\S]*?)<\/div>/i)?.[1],6000);if(!title)throw Error();return res.status(200).json({ok:true,title,details,description,cover:pics(html)[0]||null})}
-  if(kind!=='books'||(grade&&!guards[level].has(grade))||!Number.isInteger(page)||page<0||page>150)return res.status(400).json({ok:false});
-  const query=new URLSearchParams({page:String(page)});if(grade)query.set('grade',grade);const html=await get('/'+level+'/choice-book?'+query.toString()),items=[];
+  if(kind!=='books'||(grade&&!guards[level].has(grade))||!Number.isInteger(page)||page<0||page>150||keyword.length>80)return res.status(400).json({ok:false});
+  const query=new URLSearchParams({page:String(page)});if(grade)query.set('grade',grade);if(keyword)query.set('keyword',keyword);const html=await get('/'+level+'/choice-book?'+query.toString()),items=[];
   for(const m of html.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)){const href=attr(m[1],'href');let u;try{u=new URL(href,origin)}catch{continue}if(u.origin!==origin)continue;const match=u.pathname.match(new RegExp('^/'+level+'/choice-book/(\\d+)$'));if(!match)continue;let body=m[2],img=body.match(/<img\b[^>]*>/i)?.[0]||'',title=plain(attr(img,'alt')||body.match(/<span\b[^>]*>([\s\S]*?)<\/span>/i)?.[1]),when=plain(body.match(/<em\b[^>]*>([\s\S]*?)<\/em>/i)?.[1],80),cover=asset(attr(img,'src'));if(title&&cover&&!items.some(x=>x.id===match[1]))items.push({id:match[1],title,when,cover});if(items.length>=20)break}
   let last=page;for(const m of html.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)){try{const u=new URL(attr(m[1],'href'),origin);if(u.origin===origin&&u.pathname==='/'+level+'/choice-book'&&u.searchParams.has('page')){const n=Number(u.searchParams.get('page'));if(Number.isInteger(n)&&n<=150)last=Math.max(last,n)}}catch{}}
   return res.status(200).json({ok:true,items,page,last});
