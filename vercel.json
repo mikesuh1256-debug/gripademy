@@ -1,9 +1,94 @@
 {
   "redirects": [
-    { "source": "/apply", "destination": "https://staff.megrip.com/apply", "permanent": false },
-    { "source": "/consult", "destination": "https://staff.megrip.com/apply", "permanent": false }
+    {
+      "source": "/cna",
+      "has": [
+        {
+          "type": "host",
+          "value": "cnagajaeul.kr"
+        }
+      ],
+      "destination": "https://cnagajaeul.kr/",
+      "permanent": true
+    },
+    {
+      "source": "/cna/",
+      "has": [
+        {
+          "type": "host",
+          "value": "cnagajaeul.kr"
+        }
+      ],
+      "destination": "https://cnagajaeul.kr/",
+      "permanent": true
+    },
+    {
+      "source": "/math.html",
+      "has": [
+        {
+          "type": "host",
+          "value": "cnagajaeul.kr"
+        }
+      ],
+      "destination": "https://www.megrip.com/math.html",
+      "permanent": true
+    },
+    {
+      "source": "/english.html",
+      "has": [
+        {
+          "type": "host",
+          "value": "cnagajaeul.kr"
+        }
+      ],
+      "destination": "https://www.megrip.com/english.html",
+      "permanent": true
+    },
+    {
+      "source": "/apply",
+      "destination": "https://staff.megrip.com/apply",
+      "permanent": false
+    },
+    {
+      "source": "/consult",
+      "destination": "https://staff.megrip.com/apply",
+      "permanent": false
+    }
   ],
   "rewrites": [
-    { "source": "/(.*)", "destination": "/$1" }
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "cnagajaeul.kr"
+        }
+      ],
+      "destination": "/cna/index.html"
+    },
+    {
+      "source": "/robots.txt",
+      "has": [
+        {
+          "type": "host",
+          "value": "cnagajaeul.kr"
+        }
+      ],
+      "destination": "/cna/robots.txt"
+    },
+    {
+      "source": "/sitemap.xml",
+      "has": [
+        {
+          "type": "host",
+          "value": "cnagajaeul.kr"
+        }
+      ],
+      "destination": "/cna/sitemap.xml"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/$1"
+    }
   ]
 }
