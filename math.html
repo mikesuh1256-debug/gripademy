@@ -7,12 +7,12 @@
 <meta name="description" content="서울 서대문구 가재울 매쓰그립 수학학원. GRIP 성장관리, 모든 수업의 TWC, 학생별 DD·PT 맞춤 운영, GPA 그립성취점수와 MyGrip 학부모 리포트, 학교별 기출분석과 4주 내신관리.">
 <link rel="icon" href="assets/images/logo/grip-icon.png" type="image/png">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&amp;family=Montserrat:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-V08TZZS1C8"></script>
+<script>if(!(new URLSearchParams(location.search).get("grip-editor")==="1"&&window.parent!==window)){const analytics=document.createElement("script");analytics.async=true;analytics.src="https://www.googletagmanager.com/gtag/js?id=G-V08TZZS1C8";document.head.append(analytics);}</script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  if(['www.megrip.com','megrip.com'].includes(location.hostname))gtag('config', 'G-V08TZZS1C8');
+  if(['www.megrip.com','megrip.com'].includes(location.hostname)&&!(new URLSearchParams(location.search).get('grip-editor')==='1'&&window.parent!==window))gtag('config', 'G-V08TZZS1C8');
 </script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
@@ -1112,5 +1112,6 @@ else{fetch('https://staff.megrip.com/api/track',{method:'POST',body:q,mode:'no-c
 }catch(e2){}},true);
 }catch(e){}})();
 </script>
-<script defer src="/assets/subject-homepage-cms.js" data-brand="math"></script></body>
+<script defer src="/assets/subject-homepage-cms.js" data-brand="math"></script><script defer src="/assets/full-homepage-editor.js?v=20261228a" data-brand="math"></script>
+</body>
 </html>
