@@ -90,5 +90,23 @@
       "source": "/(.*)",
       "destination": "/$1"
     }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "query",
+          "key": "grip-editor",
+          "value": "1"
+        }
+      ],
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "frame-ancestors https://staff.megrip.com; script-src 'self' 'unsafe-inline'; connect-src 'self' https://staff.megrip.com; form-action 'none'; base-uri 'self'"
+        }
+      ]
+    }
   ]
 }
