@@ -34,14 +34,14 @@
   const counter=make("p","현재 0자 / 최소 100자");counter.id="review-character-count";counter.setAttribute("aria-live","polite");counter.style.cssText="margin:0;text-align:right;font-size:14px;font-weight:700";
   text.setAttribute("aria-describedby",counter.id);
   const photoGuide=make("div");photoGuide.style.cssText="padding:12px;border:1px solid #f1c27d;border-radius:8px;background:#fff7e6;color:#7a3f00;font-size:14px;line-height:1.65";
-  photoGuide.append(make("strong","사진 2장 이상 첨부 (최대 4장)"),make("p","교재·공부한 노트·학습 활동·작품 등 직접 촬영한 사진을 권장합니다. 업로드 전에 학생·학부모·교사 등 타인의 얼굴, 이름, 학교·반, 성적표·연락처·명찰·주소 등 개인정보를 모자이크하거나 잘라 주세요. 공개 권한이 없는 사진은 보내지 마세요."));
+  photoGuide.append(make("strong","사진 2장 이상 첨부 (최대 4장)"),make("p","교재·공부한 노트·학습 활동·작품 등 직접 촬영한 사진을 권장합니다. 업로드 전에 학생·학부모·교사 등 타인의 얼굴, 이름, 학교·반, 성적표·연락처·명찰·주소 등 개인정보를 모자이크하거나 잘라 주세요. 공개 권한이 없는 사진은 보내지 마세요. 첨부 사진은 후기의 일부로 원장 검토 후 홈페이지에 함께 공개됩니다."));
   const fileInput=make("input");fileInput.type="file";fileInput.accept="image/*";fileInput.multiple=true;fileInput.setAttribute("aria-label","후기 사진 추가 (최소 2장)");fileInput.style.cssText="font:inherit;max-width:100%";
   const photos=[];let processing=false,sending=false;
   const photoCount=make("p","사진 0장 / 최소 2장");photoCount.setAttribute("aria-live","polite");photoCount.style.cssText="font-size:14px;font-weight:700;margin:0";
   const imageList=make("div");imageList.style.cssText="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:8px";
   const photoStatus=make("p");photoStatus.setAttribute("role","status");photoStatus.style.cssText="margin:0;font-size:13px;color:#9a3412";
-  const consent=make("input");consent.type="checkbox";consent.required=true;const consentLabel=make("label");consentLabel.append(consent,document.createTextNode(" 작성자가 실제 학부모이며 글에 개인정보가 없고, 익명 후기의 원장 검토 후 홈페이지 공개 및 의미를 바꾸지 않는 문구 편집에 동의합니다."));
-  const photoConsent=make("input");photoConsent.type="checkbox";photoConsent.required=true;const photoConsentLabel=make("label");photoConsentLabel.append(photoConsent,document.createTextNode(" 모든 사진의 개인정보를 가렸으며 공개할 권한이 있고, 홈페이지에 공개되는 것에 동의합니다."));
+  const consent=make("input");consent.type="checkbox";consent.required=true;const consentLabel=make("label");consentLabel.append(consent,document.createTextNode(" 작성자가 실제 학부모이고, 글에 개인정보가 없고, 익명 후기의 원장 검토 후 홈페이지 공개 및 의미를 바꾸지 않는 문구 편집에 동의합니다."));
+
   const hp=make("input");hp.name="website";hp.tabIndex=-1;hp.autocomplete="off";hp.style.display="none";hp.setAttribute("aria-hidden","true");
   const submit=button("후기 제출");submit.type="submit";
   const status=make("p");status.setAttribute("role","status");
@@ -49,14 +49,14 @@
     const n=text.value.trim().length,p=photos.length;
     counter.textContent="현재 "+n+"자 / 최소 100자 · 최대 800자";counter.style.color=n>=100?"#166534":"#a33e13";
     photoCount.textContent="사진 "+p+"장 / 최소 2장 · 최대 4장";photoCount.style.color=p>=2?"#166534":"#a33e13";
-    const disabled=processing||sending||n<100||n>800||p<2||p>4||!consent.checked||!photoConsent.checked;
+    const disabled=processing||sending||n<100||n>800||p<2||p>4||!consent.checked;
     submit.disabled=disabled;submit.style.opacity=disabled?".5":"1";fileInput.disabled=processing||sending||p>=4;
   }
   function showPhotos(){
     imageList.replaceChildren();
     photos.forEach((src,i)=>{const item=make("div");item.style.cssText="display:grid;gap:5px";
       const img=make("img");img.src=src;img.alt="첨부 사진 "+(i+1);img.style.cssText="width:100%;height:130px;object-fit:contain;background:#f1f5f9;border-radius:6px";
-      const remove=button("사진 "+(i+1)+" 삭제");remove.style.cssText="padding:6px;border:1px solid #cbd5e1;background:white;border-radius:6px;color:#334155;font:inherit";remove.onclick=()=>{if(sending||processing)return;photos.splice(i,1);photoConsent.checked=false;showPhotos();validity()};
+      const remove=button("사진 "+(i+1)+" 삭제");remove.style.cssText="padding:6px;border:1px solid #cbd5e1;background:white;border-radius:6px;color:#334155;font:inherit";remove.onclick=()=>{if(sending||processing)return;photos.splice(i,1);consent.checked=false;showPhotos();validity()};
       item.append(img,remove);imageList.append(item);
     });validity();
   }
@@ -67,18 +67,18 @@
     }finally{URL.revokeObjectURL(url)}
   }
   fileInput.addEventListener("change",async()=>{if(processing||sending)return;const files=[...fileInput.files];fileInput.value="";if(!files.length)return;if(photos.length+files.length>4){photoStatus.textContent="사진은 최대 4장까지 선택할 수 있습니다.";return}
-    processing=true;photoStatus.textContent="사진 준비 중입니다.";validity();try{let failed=0;for(const file of files){try{const data=await resizePhoto(file);if(photos.includes(data)){failed++;continue}photos.push(data)}catch{failed++}}photoStatus.textContent=failed?`${failed}장 첨부 실패 또는 중복. 선택된 사진은 유지됩니다. 다른 JPG/PNG 사진을 선택해 주세요. 카카오톡에서 문제가 계속되면 Safari로 열어주세요.`:"사진을 다시 확인하고 공개 동의에 체크해 주세요."}finally{processing=false;photoConsent.checked=false;showPhotos()}
+    processing=true;photoStatus.textContent="사진 준비 중입니다.";validity();try{let failed=0;for(const file of files){try{const data=await resizePhoto(file);if(photos.includes(data)){failed++;continue}photos.push(data)}catch{failed++}}photoStatus.textContent=failed?`${failed}장 첨부 실패 또는 중복. 선택된 사진은 유지됩니다. 다른 JPG/PNG 사진을 선택해 주세요. 카카오톡에서 문제가 계속되면 Safari로 열어주세요.`:"사진을 다시 확인하고 공개 동의에 체크해 주세요."}finally{processing=false;consent.checked=false;showPhotos()}
   });
-  [text,consent,photoConsent].forEach(el=>el.addEventListener("input",validity));validity();
-  form.append(subject,guide,text,counter,photoGuide,fileInput,photoCount,imageList,photoStatus,consentLabel,photoConsentLabel,hp,submit,status);
+  [text,consent].forEach(el=>el.addEventListener("input",validity));validity();
+  form.append(subject,guide,text,counter,photoGuide,fileInput,photoCount,imageList,photoStatus,consentLabel,hp,submit,status);
   if(intake){box.style.cssText="margin:0;color:#182230";box.append(form);base.append(box);subject.disabled=true;form.style.maxWidth="none";}else{box.append(title,list,note,opener,form);base.append(box);}
   const openForm=()=>{form.hidden=false;form.style.display="grid";opener.hidden=true;};
   opener.addEventListener("click",()=>preview?window.parent.postMessage({type:"grip-homepage-edit",brand,field:"reviews"},origin):openForm());
   if(intake){openForm();}else if(params.get("review")==="1"&&!preview){openForm();setTimeout(()=>form.scrollIntoView({block:"start"}),100);}
   form.addEventListener("submit",async e=>{e.preventDefault();if(preview||submit.disabled)return;sending=true;validity();status.textContent="제출 중입니다.";try{
-    const res=await fetch(endpoint,{method:"POST",mode:"cors",headers:{"Content-Type":"application/json"},body:JSON.stringify({brand:subject.value,text:text.value,consent:consent.checked,photoConsent:photoConsent.checked,photos,website:hp.value})});
-    if(!res.ok){const d=await res.json().catch(()=>({}));throw Error(d.error==="duplicate"?"이미 동일한 후기가 접수되었습니다.":d.error==="limit"?"접수 한도에 도달했습니다. 학원에 문의해 주세요.":d.error==="invalid_review"?"100~800자·사진 2~4장·두 동의 항목을 확인하고 개인정보와 링크 없이 작성해 주세요.":"지금은 후기를 접수할 수 없습니다. 잠시 후 다시 시도해 주세요.")}
-    status.textContent="후기가 접수되었습니다. 원장님 검토 후 공개됩니다. 감사합니다.";text.value="";consent.checked=false;photoConsent.checked=false;photos.splice(0);showPhotos();
+    const res=await fetch(endpoint,{method:"POST",mode:"cors",headers:{"Content-Type":"application/json"},body:JSON.stringify({brand:subject.value,text:text.value,consent:consent.checked,photoConsent:consent.checked,photos,website:hp.value})});
+    if(!res.ok){const d=await res.json().catch(()=>({}));throw Error(d.error==="duplicate"?"이미 동일한 후기가 접수되었습니다.":d.error==="limit"?"접수 한도에 도달했습니다. 학원에 문의해 주세요.":d.error==="invalid_review"?"100~800자·사진 2~4장·동의 항목을 확인하고 개인정보와 링크 없이 작성해 주세요.":"지금은 후기를 접수할 수 없습니다. 잠시 후 다시 시도해 주세요.")}
+    status.textContent="후기가 접수되었습니다. 원장님 검토 후 공개됩니다. 감사합니다.";text.value="";consent.checked=false;photos.splice(0);showPhotos();
   }catch(e){status.textContent=e.message||"접수에 실패했습니다."}finally{sending=false;validity()}});
   if(intake)return;
   function safePhotoURL(raw,review){try{const u=new URL(raw);return u.origin===origin&&u.pathname==="/api/homepage/reviews"&&u.searchParams.get("brand")===review.brand&&u.searchParams.get("id")===review.id&&/^\d$/.test(u.searchParams.get("photo")||"")?u.href:null}catch{return null}}
