@@ -1,6 +1,22 @@
 {
   "redirects": [
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "cnagajaeul.kr"
+        },
+        {
+          "type": "query",
+          "key": "review",
+          "value": "1"
+        }
+      ],
+      "destination": "/review-cna.html",
+      "permanent": false
+    },
+    {
       "source": "/cna",
       "has": [
         {
