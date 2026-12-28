@@ -1,6 +1,30 @@
 {
   "redirects": [
     {
+      "source": "/english.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "review",
+          "value": "1"
+        }
+      ],
+      "destination": "/review-english.html",
+      "permanent": false
+    },
+    {
+      "source": "/math.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "review",
+          "value": "1"
+        }
+      ],
+      "destination": "/review-math.html",
+      "permanent": false
+    },
+    {
       "source": "/apply",
       "destination": "https://staff.megrip.com/apply",
       "permanent": false

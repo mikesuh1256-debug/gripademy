@@ -1,5 +1,6 @@
 (() => {
   const brand=document.currentScript?.dataset.brand;
+  const intake=document.currentScript?.dataset.intake==="1";
   if(!["main","math","english","cna"].includes(brand))return;
   const origin="https://staff.megrip.com", params=new URLSearchParams(location.search);
   const preview=params.get("grip-editor")==="1" && window.parent!==window && (()=>{try{return new URL(document.referrer).origin===origin}catch{return false}})();
@@ -66,19 +67,20 @@
     }finally{URL.revokeObjectURL(url)}
   }
   fileInput.addEventListener("change",async()=>{if(processing||sending)return;const files=[...fileInput.files];fileInput.value="";if(!files.length)return;if(photos.length+files.length>4){photoStatus.textContent="사진은 최대 4장까지 선택할 수 있습니다.";return}
-    processing=true;photoStatus.textContent="사진 준비 중입니다.";validity();try{for(const file of files){const data=await resizePhoto(file);if(photos.includes(data))throw Error("동일한 사진이 이미 선택되었습니다.");photos.push(data)}photoStatus.textContent="사진을 다시 확인하고 공개 동의에 체크해 주세요."}catch(e){photoStatus.textContent=e.message||"사진을 열지 못했습니다. JPG 또는 PNG 사진으로 다시 선택해 주세요."}finally{processing=false;photoConsent.checked=false;showPhotos()}
+    processing=true;photoStatus.textContent="사진 준비 중입니다.";validity();try{let failed=0;for(const file of files){try{const data=await resizePhoto(file);if(photos.includes(data)){failed++;continue}photos.push(data)}catch{failed++}}photoStatus.textContent=failed?`${failed}장 첨부 실패 또는 중복. 선택된 사진은 유지됩니다. 다른 JPG/PNG 사진을 선택해 주세요. 카카오톡에서 문제가 계속되면 Safari로 열어주세요.`:"사진을 다시 확인하고 공개 동의에 체크해 주세요."}finally{processing=false;photoConsent.checked=false;showPhotos()}
   });
   [text,consent,photoConsent].forEach(el=>el.addEventListener("input",validity));validity();
   form.append(subject,guide,text,counter,photoGuide,fileInput,photoCount,imageList,photoStatus,consentLabel,photoConsentLabel,hp,submit,status);
-  box.append(title,list,note,opener,form);base.append(box);
+  if(intake){box.style.cssText="margin:0;color:#182230";box.append(form);base.append(box);subject.disabled=true;form.style.maxWidth="none";}else{box.append(title,list,note,opener,form);base.append(box);}
   const openForm=()=>{form.hidden=false;form.style.display="grid";opener.hidden=true;};
   opener.addEventListener("click",()=>preview?window.parent.postMessage({type:"grip-homepage-edit",brand,field:"reviews"},origin):openForm());
-  if(params.get("review")==="1"&&!preview){openForm();setTimeout(()=>form.scrollIntoView({block:"start"}),100);}
+  if(intake){openForm();}else if(params.get("review")==="1"&&!preview){openForm();setTimeout(()=>form.scrollIntoView({block:"start"}),100);}
   form.addEventListener("submit",async e=>{e.preventDefault();if(preview||submit.disabled)return;sending=true;validity();status.textContent="제출 중입니다.";try{
     const res=await fetch(endpoint,{method:"POST",mode:"cors",headers:{"Content-Type":"application/json"},body:JSON.stringify({brand:subject.value,text:text.value,consent:consent.checked,photoConsent:photoConsent.checked,photos,website:hp.value})});
     if(!res.ok){const d=await res.json().catch(()=>({}));throw Error(d.error==="duplicate"?"이미 동일한 후기가 접수되었습니다.":d.error==="limit"?"접수 한도에 도달했습니다. 학원에 문의해 주세요.":d.error==="invalid_review"?"100~800자·사진 2~4장·두 동의 항목을 확인하고 개인정보와 링크 없이 작성해 주세요.":"지금은 후기를 접수할 수 없습니다. 잠시 후 다시 시도해 주세요.")}
     status.textContent="후기가 접수되었습니다. 원장님 검토 후 공개됩니다. 감사합니다.";text.value="";consent.checked=false;photoConsent.checked=false;photos.splice(0);showPhotos();
   }catch(e){status.textContent=e.message||"접수에 실패했습니다."}finally{sending=false;validity()}});
+  if(intake)return;
   function safePhotoURL(raw,review){try{const u=new URL(raw);return u.origin===origin&&u.pathname==="/api/homepage/reviews"&&u.searchParams.get("brand")===review.brand&&u.searchParams.get("id")===review.id&&/^\d$/.test(u.searchParams.get("photo")||"")?u.href:null}catch{return null}}
   fetch(endpoint+"?brand="+brand,{mode:"cors",credentials:"omit",cache:"no-store"}).then(r=>r.ok?r.json():Promise.reject()).then(d=>{
     if(!Array.isArray(d.reviews))return;
