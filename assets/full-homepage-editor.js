@@ -59,9 +59,22 @@
   const defaults={heroTitle:getText(nodes.heroTitle),heroDescription:getText(nodes.heroDescription)};
   function ready(){window.parent.postMessage({type:"grip-homepage-ready",brand,defaults},origin)}
   const markers=[];
-  const markerTitles={heroTitle:"제목 편집",heroDescription:"소개 편집",hero:"대표 사진 편집",evidence1:"사진 1 편집",evidence2:"사진 2 편집",reviews:"후기 관리",daangnUrl:"당근 링크 편집"};
-  for(const [key,el] of Object.entries(nodes)){if(!el)continue;const badge=make("button",markerTitles[key]);badge.type="button";badge.style.cssText="position:absolute;z-index:9999;background:#2563eb;color:#fff;border:2px solid #fff;border-radius:7px;font:600 13px sans-serif;padding:7px 9px;cursor:pointer;box-shadow:0 2px 8px #0004;white-space:nowrap";badge.setAttribute("aria-label",markerTitles[key]);badge.onclick=()=>window.parent.postMessage({type:"grip-homepage-edit",brand,field:key},origin);document.body.append(badge);markers.push({el,badge});el.style.outline="2px dashed #2563eb";el.style.outlineOffset="2px";}
-  function positions(){for(const {el,badge} of markers){const r=el.getBoundingClientRect();badge.hidden=r.width<1||r.height<1;badge.style.left=Math.max(4,Math.min(r.right+scrollX-badge.offsetWidth,document.documentElement.clientWidth-badge.offsetWidth-5))+"px";badge.style.top=Math.max(4,r.top+scrollY-29)+"px"}}
+  const markerTitles={heroTitle:"편집 가능 · 제목",heroDescription:"편집 가능 · 소개",hero:"편집 가능 · 대표 사진",evidence1:"편집 가능 · 사진 1",evidence2:"편집 가능 · 사진 2",reviews:"편집 가능 · 후기 관리",daangnUrl:"편집 가능 · 당근 링크"};
+  for(const [key,el] of Object.entries(nodes)){if(!el)continue;const badge=make("button",markerTitles[key]);badge.type="button";badge.style.cssText="position:absolute;z-index:9999;background:#2563eb;color:#fff;border:2px solid #fff;border-radius:7px;font:600 13px sans-serif;padding:7px 9px;cursor:pointer;box-shadow:0 2px 8px #0004;white-space:nowrap";badge.setAttribute("aria-label",markerTitles[key]);badge.onclick=()=>window.parent.postMessage({type:"grip-homepage-edit",brand,field:key},origin);document.body.append(badge);markers.push({el,badge,editable:true});el.style.outline="2px dashed #2563eb";el.style.outlineOffset="2px";}
+  // Mark only real page sections, without taking space or turning the read-only copy into controls.
+  const editableNodes=Object.values(nodes).filter(Boolean);
+  const areas=[...document.querySelectorAll("header,nav,section,footer")].filter(el=>!(el.tagName==="NAV"&&el.closest("header"))&&!el.closest("aside")&&!el.classList.contains("cms-photo-label"));
+  for(const el of areas){
+    const partial=editableNodes.some(node=>el.contains(node));
+    const badge=make("span",partial?"파란 표시 외 편집 불가능":"편집 불가능");
+    badge.style.cssText="position:absolute;z-index:9998;background:#475569;color:white;border:1px solid #fff;border-radius:6px;font:600 12px sans-serif;padding:5px 8px;white-space:nowrap;pointer-events:none;box-shadow:0 1px 4px #0002";
+    badge.setAttribute("role","note");document.body.append(badge);markers.push({el,badge,editable:false});
+  }
+  function positions(){for(const {el,badge,editable} of markers){const r=el.getBoundingClientRect();badge.hidden=r.width<1||r.height<1;
+    const left=editable?r.right+scrollX-badge.offsetWidth:r.left+scrollX+12;
+    badge.style.left=Math.max(4,Math.min(left,document.documentElement.clientWidth-badge.offsetWidth-5))+"px";
+    badge.style.top=Math.max(4,r.top+scrollY+(editable?-29:9))+"px";
+  }}
   const ro=new ResizeObserver(positions);ro.observe(document.body);markers.forEach(m=>ro.observe(m.el));window.addEventListener("resize",positions);setTimeout(positions,100);setTimeout(positions,1000);
   function setLines(el,original,value){if(!el||!original)return;el.innerHTML=original.html;if(typeof value!=="string"||!value.trim())return;const sr=el.querySelector(".sr-only")?.cloneNode(true);el.replaceChildren();value.split(/\r?\n/).slice(0,6).forEach((l,i)=>{if(i)el.append(make("br"));el.append(document.createTextNode(l))});if(sr)el.append(sr)}
   function apply(d){if(!d||typeof d!=="object")return;setLines(nodes.heroTitle,originals.heroTitle,d.fields?.heroTitle);setLines(nodes.heroDescription,originals.heroDescription,d.fields?.heroDescription);
