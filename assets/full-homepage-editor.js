@@ -7,6 +7,10 @@
   const labels={math:"매쓰그립수학",english:"잉그립영어",cna:"씨앤에이논술 가재울"};
   const colors={math:"#1e2a6d",english:"#00391e",cna:"#703d78",main:"#26314d"};
   const endpoint=origin+"/api/homepage/reviews";
+  const reviewLinks={math:"https://www.megrip.com/review-math.html",english:"https://www.megrip.com/review-english.html",cna:"https://cnagajaeul.kr/review-cna.html"};
+  const grades=["초1","초2","초3","초4","초5","초6","중1","중2","중3","고1","고2","고3"],durations=["3개월 미만","3~6개월","6개월~1년","1년 이상"],features={"math":["개념 설명","오답 관리","문제 풀이 지도","개별 맞춤 지도","학습 습관","실력 향상"],"english":["문법·구문 지도","독해 지도","어휘·단어 관리","말하기·쓰기 지도","학습 습관","실력 향상"],"cna":["독서 습관","토론·발표","글쓰기 지도","생각 표현","맞춤 첨삭","어휘·문해력"]};
+  if(!intake&&!preview&&params.get("review")==="1"&&reviewLinks[brand]){location.replace(reviewLinks[brand]);return;}
+  const formatDate=raw=>{const t=Date.parse(raw);return Number.isFinite(t)?new Date(t+9*3600000).toISOString().slice(0,10):"";};
   const make=(tag,text)=>{const el=document.createElement(tag);if(text!==undefined)el.textContent=text;return el};
   const button=(text)=>{const el=make("button",text);el.type="button";el.style.cssText="background:"+colors[brand]+";color:#fff;border:0;border-radius:7px;padding:10px 14px;font:inherit;cursor:pointer";return el};
   let section=document.getElementById("reviews");
@@ -23,11 +27,35 @@
   const box=make("div");box.style.cssText="margin-top:22px;padding:16px;border:1px solid #dbe2ed;border-radius:12px;background:#fff;color:#182230";
   const title=make("h3","학부모님이 직접 남긴 후기");title.style.cssText="font:inherit;font-weight:800;font-size:19px;margin:0 0 12px;color:"+colors[brand];
   const list=make("div");list.style.cssText="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px";
-  const opener=button("학부모 후기 작성");
-  const note=make("p","후기는 공개 동의 후 제출되며 원장 검토를 거쳐 홈페이지에 반영됩니다.");note.style.cssText="font-size:14px;margin:12px 0";
+  const more=button("후기 더보기");more.hidden=true;more.style.marginTop="16px";
   const form=make("form");form.hidden=true;form.style.cssText="margin-top:18px;display:none;gap:12px;max-width:680px";
   const subject=make("select");subject.setAttribute("aria-label","수강 과목");subject.style.cssText="padding:10px;border:1px solid #aab3c0;border-radius:6px;color:#182230;background:#fff;font:inherit";
   for(const b of brand==="main"?["math","english","cna"]:[brand]){const opt=make("option",labels[b]);opt.value=b;subject.append(opt)}
+  function optionalSelect(title,values){
+    const label=make("div");label.style.cssText="display:grid;gap:6px;";
+    label.append(make("strong",title));const el=make("select");el.setAttribute("aria-label",title);el.style.cssText=subject.style.cssText;
+    const empty=make("option","선택 안 함");empty.value="";el.append(empty);
+    for(const value of values){const opt=make("option",value);opt.value=value;el.append(opt);}label.append(el);return {label,el};
+  }
+  const grade=optionalSelect("수강 학년 (선택)",grades),duration=optionalSelect("수강 기간 (선택)",durations);
+  const metadata=make("div");metadata.style.cssText="display:grid;gap:10px";metadata.append(grade.label,duration.label);
+  const featureHeading=make("strong","수업에서 경험한 특징 (선택, 최대 3개)");
+  const featureDescription=make("p","실제 경험과 맞는 특징만 자유롭게 선택해 주세요. 선택하지 않아도 제출할 수 있습니다.");
+  featureDescription.style.cssText="font-size:14px;color:#475569;margin:0";
+  const featureBox=make("div");featureBox.style.cssText="display:flex;flex-wrap:wrap;gap:8px";
+  const featureStatus=make("small");featureStatus.setAttribute("aria-live","polite");
+  const chosenFeatures=new Set();
+  function updateFeatureState(){
+    for(const b of featureBox.querySelectorAll("button")){const selected=chosenFeatures.has(b.dataset.feature);b.setAttribute("aria-pressed",String(selected));b.style.cssText="border:1px solid "+colors[subject.value]+";border-radius:20px;padding:7px 12px;font:inherit;cursor:pointer;background:"+(selected?colors[subject.value]:"#fff")+";color:"+(selected?"#fff":colors[subject.value]);}
+    featureStatus.textContent=chosenFeatures.size+"/3개 선택";
+  }
+  function drawFeatures(){
+    featureBox.replaceChildren();
+    for(const item of features[subject.value]||[]){const b=button(item);b.dataset.feature=item;b.onclick=()=>{if(chosenFeatures.has(item))chosenFeatures.delete(item);else if(chosenFeatures.size<3)chosenFeatures.add(item);else {featureStatus.textContent="최대 3개까지 선택할 수 있습니다.";return;}updateFeatureState();};featureBox.append(b);}
+    updateFeatureState();
+  }
+  subject.addEventListener("change",()=>{chosenFeatures.clear();drawFeatures()});drawFeatures();
+  metadata.append(featureHeading,featureDescription,featureBox,featureStatus,make("small","학생 이름·학교·반 등 식별 정보는 작성하지 마세요. 작성일은 제출 시 자동 기록됩니다."));
   const text=make("textarea");text.placeholder="① 처음 학원을 선택한 이유 ② 수업·학습관리에서 좋았던 점 ③ 아이의 변화와 실제 경험을 구체적으로 적어 주세요.";text.required=true;text.rows=7;text.minLength=100;text.maxLength=800;text.setAttribute("aria-label","학부모 후기");text.style.cssText="width:100%;padding:12px;border:1px solid #aab3c0;border-radius:6px;color:#182230;background:white;font:inherit";
   const guide=make("div");guide.style.cssText="padding:12px;border-radius:8px;background:#f1f5f9;color:#182230;font-size:14px;line-height:1.65";
   guide.append(make("strong","후기 작성 안내"),make("p","최소 100자, 권장 150~300자 (공백 포함). 실제 경험을 바탕으로 학원 선택 이유, 수업·관리, 아이의 변화 중 편하게 적어 주세요. 만족스러운 점뿐 아니라 아쉬웠던 점도 자유롭게 작성해 주세요."));
@@ -70,26 +98,31 @@
     processing=true;photoStatus.textContent="사진 준비 중입니다.";validity();try{let failed=0;for(const file of files){try{const data=await resizePhoto(file);if(photos.includes(data)){failed++;continue}photos.push(data)}catch{failed++}}photoStatus.textContent=failed?`${failed}장 첨부 실패 또는 중복. 선택된 사진은 유지됩니다. 다른 JPG/PNG 사진을 선택해 주세요. 카카오톡에서 문제가 계속되면 Safari로 열어주세요.`:"사진을 다시 확인하고 공개 동의에 체크해 주세요."}finally{processing=false;consent.checked=false;showPhotos()}
   });
   [text,consent].forEach(el=>el.addEventListener("input",validity));validity();
-  form.append(subject,guide,text,counter,photoGuide,fileInput,photoCount,imageList,photoStatus,consentLabel,hp,submit,status);
-  if(intake){box.style.cssText="margin:0;color:#182230";box.append(form);base.append(box);subject.disabled=true;form.style.maxWidth="none";}else{box.append(title,list,note,opener,form);base.append(box);}
-  const openForm=()=>{form.hidden=false;form.style.display="grid";opener.hidden=true;};
-  opener.addEventListener("click",()=>preview?window.parent.postMessage({type:"grip-homepage-edit",brand,field:"reviews"},origin):openForm());
-  if(intake){openForm();}else if(params.get("review")==="1"&&!preview){openForm();setTimeout(()=>form.scrollIntoView({block:"start"}),100);}
-  form.addEventListener("submit",async e=>{e.preventDefault();if(preview||submit.disabled)return;sending=true;validity();status.textContent="제출 중입니다.";try{
-    const res=await fetch(endpoint,{method:"POST",mode:"cors",headers:{"Content-Type":"application/json"},body:JSON.stringify({brand:subject.value,text:text.value,consent:consent.checked,photoConsent:consent.checked,photos,website:hp.value})});
+  form.append(subject,metadata,guide,text,counter,photoGuide,fileInput,photoCount,imageList,photoStatus,consentLabel,hp,submit,status);
+  if(intake){box.style.cssText="margin:0;color:#182230";box.append(form);base.append(box);subject.disabled=true;form.style.maxWidth="none";form.hidden=false;form.style.display="grid";}else{box.append(title,list,more);base.append(box);}
+  const reviewStyle=make("style");reviewStyle.textContent=".grip-published-review-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important}@media(max-width:950px){.grip-published-review-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}@media(max-width:680px){.grip-published-review-grid{grid-template-columns:1fr!important}}";document.head.append(reviewStyle);list.className="grip-published-review-grid";
+  form.addEventListener("submit",async e=>{e.preventDefault();if(!intake||preview||submit.disabled)return;sending=true;validity();status.textContent="제출 중입니다.";try{
+    const res=await fetch(endpoint,{method:"POST",mode:"cors",headers:{"Content-Type":"application/json"},body:JSON.stringify({brand:subject.value,text:text.value,consent:consent.checked,photoConsent:consent.checked,photos,grade:grade.el.value,duration:duration.el.value,features:[...chosenFeatures],website:hp.value})});
     if(!res.ok){const d=await res.json().catch(()=>({}));throw Error(d.error==="duplicate"?"이미 동일한 후기가 접수되었습니다.":d.error==="limit"?"접수 한도에 도달했습니다. 학원에 문의해 주세요.":d.error==="invalid_review"?"100~800자·사진 2~4장·동의 항목을 확인하고 개인정보와 링크 없이 작성해 주세요.":"지금은 후기를 접수할 수 없습니다. 잠시 후 다시 시도해 주세요.")}
-    status.textContent="후기가 접수되었습니다. 원장님 검토 후 공개됩니다. 감사합니다.";text.value="";consent.checked=false;photos.splice(0);showPhotos();
+    status.textContent="후기가 접수되었습니다. 원장님 검토 후 공개됩니다. 감사합니다.";text.value="";grade.el.value="";duration.el.value="";chosenFeatures.clear();drawFeatures();consent.checked=false;photos.splice(0);showPhotos();
   }catch(e){status.textContent=e.message||"접수에 실패했습니다."}finally{sending=false;validity()}});
   if(intake)return;
   function safePhotoURL(raw,review){try{const u=new URL(raw);return u.origin===origin&&u.pathname==="/api/homepage/reviews"&&u.searchParams.get("brand")===review.brand&&u.searchParams.get("id")===review.id&&/^\d$/.test(u.searchParams.get("photo")||"")?u.href:null}catch{return null}}
   fetch(endpoint+"?brand="+brand,{mode:"cors",credentials:"omit",cache:"no-store"}).then(r=>r.ok?r.json():Promise.reject()).then(d=>{
     if(!Array.isArray(d.reviews))return;
     if(!d.reviews.length){list.append(make("p","새로 공개된 후기가 아직 없습니다."));return}
-    for(const r of d.reviews){if(typeof r.text!=="string"||!labels[r.brand])continue;const card=make("article");card.style.cssText="border:1px solid #e2e8f0;border-radius:8px;padding:16px;background:#f8fafc";const tag=make("strong",labels[r.brand]);tag.style.color=colors[r.brand];card.append(tag);
+    const approved=d.reviews.filter(r=>typeof r.text==="string"&&labels[r.brand]);
+    let visible=0;
+    function nextPage(){
+    for(const r of approved.slice(visible,visible+6)){const card=make("article");card.style.cssText="border:1px solid #e2e8f0;border-radius:8px;padding:16px;background:#f8fafc";const tag=make("strong",labels[r.brand]);tag.style.color=colors[r.brand];card.append(tag);
+      const info=make("p",[grades.includes(r.grade)?r.grade:"",durations.includes(r.duration)?r.duration:"",typeof r.reviewDate==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(r.reviewDate)?r.reviewDate:formatDate(r.createdAt)].filter(Boolean).join(" · "));info.style.cssText="font-size:13px;color:#475569;margin:5px 0";card.append(info);
+      if(Array.isArray(r.features)){const chips=make("div");chips.style.cssText="display:flex;flex-wrap:wrap;gap:5px;margin:8px 0";for(const value of [...new Set(r.features)].filter(v=>features[r.brand]?.includes(v)).slice(0,3)){const chip=make("span",value);chip.style.cssText="background:#edf2f7;border:1px solid #dbe2ed;border-radius:16px;font-size:13px;padding:4px 8px;color:"+colors[r.brand];chips.append(chip);}if(chips.childElementCount)card.append(chips);}
       if(typeof r.title==="string"&&r.title.trim()){const heading=make("h4",r.title);heading.style.cssText="font-size:17px;margin:8px 0";card.append(heading)}
       const grid=make("div");grid.style.cssText="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:10px 0";
       for(const url of Array.isArray(r.photos)?r.photos:[]){const safe=safePhotoURL(url,r);if(!safe)continue;const img=make("img");img.src=safe;img.alt="학부모가 공유한 학습 활동 사진";img.loading="lazy";img.style.cssText="width:100%;height:135px;object-fit:contain;background:#fff;border-radius:6px";grid.append(img)}
-      if(grid.childElementCount)card.append(grid);const quote=make("p",r.text);quote.style.whiteSpace="pre-wrap";card.append(quote,make("small","학부모 직접 작성 · "+String(r.createdAt||"").slice(0,10)));list.append(card)}
+      if(grid.childElementCount)card.append(grid);const quote=make("p",r.text);quote.style.whiteSpace="pre-wrap";card.append(quote,make("small",({direct:"학부모 직접 작성",naver:"네이버 플레이스 후기",other:"학부모 후기 (기타 출처)"})[r.source]||"학부모 직접 작성"));list.append(card)}
+    visible=Math.min(visible+6,approved.length);more.hidden=visible>=approved.length;more.textContent="후기 더보기 ("+visible+"/"+approved.length+")";}
+    more.onclick=nextPage;nextPage();
   }).catch(()=>list.append(make("p","새 후기를 불러오지 못했습니다.")));
   if(!preview)return;
   // Parent is the authenticated editor. Do not navigate or submit external forms in preview.
